@@ -36,8 +36,10 @@ const sideBadge = side => side === "server"
   ? `<span class="badge badge-server">Server-side — not your PC</span>`
   : `<span class="badge badge-client">Fixable on your PC</span>`;
 
-function layout({ title, description, canonical, body, jsonld = "", depth = 0 }) {
-  const up = depth ? "../".repeat(depth) : "./";
+function layout({ title, description, canonical, body, jsonld = "", depth = 0, root = "", noindex = false }) {
+  // root: "/" makes every link start from the site root. The 404 page needs this
+  // because it can be shown at any address depth (for example /a/b/c/).
+  const up = root || (depth ? "../".repeat(depth) : "./");
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -45,7 +47,7 @@ function layout({ title, description, canonical, body, jsonld = "", depth = 0 })
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
-<link rel="canonical" href="${esc(canonical)}">
+${noindex ? `<meta name="robots" content="noindex">` : `<link rel="canonical" href="${esc(canonical)}">`}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="${esc(cfg.name)}">
 <meta property="og:url" content="${esc(canonical)}">
@@ -78,6 +80,31 @@ ${jsonld}
 </html>`;
 }
 
+// The "Get a personal review" form, written straight into the home page so
+// the "Get help" and "Skip ahead" links always land on a visible form, even
+// before app.js loads. Keep this markup the same as reviewForm("", true) in
+// src/app.js; app.js handles sending and payment exactly as before.
+function directReviewForm() {
+  if (!cfg.web3formsKey || !cfg.reviewUrl) return "";
+  return `<div class="nomatch-send direct-review" id="review-panel">
+      <h4>Get a personal review</h4>
+      <p>For ${esc(cfg.reviewPrice)}, OldWolfDev will research your error and email you a fix within ${esc(cfg.reviewTime)}. If I can't find one, you get a full refund.</p>
+      <p class="send-privacy">Only what's in the box below and your email are sent. Personal details we could spot are already removed; check for anything else you'd rather not share.</p>
+      <form id="send-error" class="decoder nomatch-form" autocomplete="off">
+        <label for="send-text" class="sr-only">Error to send</label>
+        <textarea id="send-text" rows="6" maxlength="5000" placeholder="Paste your error message, blue screen code or crash log here. Add a line about what you were doing when it happened."></textarea>
+        <label for="send-email" class="sr-only">Your email</label>
+        <input id="send-email" type="email" placeholder="Your email (where I'll send the fix)" maxlength="200" required autocomplete="email">
+        <input type="checkbox" id="send-botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="decoder-actions">
+          <button class="btn" type="submit" id="send-btn">Get a personal review · ${esc(cfg.reviewPrice)}</button>
+        </div>
+        <p class="send-status" id="send-status" role="status"></p>
+        <div id="pay-step"></div>
+      </form>
+    </div>`;
+}
+
 function reviewCard(id = "", depth = 0) {
   const up = depth ? "../".repeat(depth) : "./";
   return `<section class="book-card"${id ? ` id="${id}"` : ""}>
@@ -89,7 +116,7 @@ function reviewCard(id = "", depth = 0) {
     <a class="btn" href="${up}#decoder">Decode my crash</a>
     <a class="skip-link" href="${up}#get-review">Skip ahead: get a personal review now</a>
   </div>
-</section>${depth === 0 ? `\n<div id="get-review"></div>` : ""}`;
+</section>${depth === 0 ? `\n<div id="get-review">${directReviewForm()}</div>` : ""}`;
 }
 
 // Group each fix under the games people pick from. "Any game" and "Windows" fixes share one group.
@@ -349,6 +376,25 @@ write("privacy/index.html", layout({
 
   <h2>11. Contact</h2>
   <p>Questions about privacy or refunds? Email <a href="mailto:oldwolfdev@gmail.com">oldwolfdev@gmail.com</a>.</p>
+</article>`
+}));
+
+// 404 page. Cloudflare Pages serves dist/404.html with a real 404 status for any
+// address that doesn't exist. Without this file, Pages treats the site as a
+// single-page app and shows the home page with a 200 status instead.
+write("404.html", layout({
+  title: `Page not found | ${cfg.name}`,
+  description: "This page doesn't exist. Paste your error into the decoder or browse all crash fixes.",
+  canonical: `${cfg.url}/`,
+  root: "/",
+  noindex: true,
+  body: `
+<article class="fix">
+  <h1>Page not found</h1>
+  <p class="lede">Sorry, there's no page at this address. It may have moved, or the link may have a typo.</p>
+  <p>Here's where to go next:</p>
+  <p><a class="btn" href="/#decoder">Decode my crash</a> <a class="btn btn-ghost" href="/fixes/">Browse all fixes</a></p>
+  <p>The decoder on the home page lets you paste your error or crash log and get a plain-English fix. All fixes lists every tested fix, grouped by game.</p>
 </article>`
 }));
 
