@@ -110,7 +110,7 @@ function reviewCard(id = "", depth = 0) {
   return `<section class="book-card"${id ? ` id="${id}"` : ""}>
   <div>
     <h2>Still stuck?</h2>
-    <p>Paste your error in the box at the top and click <strong>Decode my crash</strong>. If no fix comes up, click <strong>AI suggestions</strong>. If that doesn't solve it either, a ${esc(cfg.reviewPrice)} personal review from OldWolfDev appears, answered by email within ${esc(cfg.reviewTime)}. No fix, full refund.</p>
+    <p>Paste your error in the box at the top and click <strong>Decode my crash</strong>. If no fix comes up, click <strong>AI suggestions</strong>. If that doesn't solve it either, get a ${esc(cfg.reviewPrice)} personal review from OldWolfDev, answered by email within ${esc(cfg.reviewTime)}. No fix, full refund.</p>
   </div>
   <div class="book-actions">
     <a class="btn" href="${up}#decoder">Decode my crash</a>
