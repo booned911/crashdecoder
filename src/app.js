@@ -186,13 +186,28 @@
 
   // ---------- rendering ----------
 
-  function fixCards(matches) {
+  // What the "Matched:" line shows: only the error text as it appears in the
+  // visitor's own paste (their capitalization). The fix's internal patterns are
+  // still used for scoring, but shorter ones inside a longer hit are dropped
+  // (d3d_deferred_mem inside ERR_GFX_D3D_DEFERRED_MEM) and at most 2 are shown.
+  function shownHits(hits, raw) {
+    const lower = raw.toLowerCase();
+    const kept = [];
+    for (const h of [...hits].sort((a, b) => b.length - a.length)) {
+      const i = lower.indexOf(h.toLowerCase());
+      if (i === -1 || kept.some(k => k.toLowerCase().includes(h.toLowerCase()))) continue;
+      kept.push(raw.substr(i, h.length).trim());
+    }
+    return kept.slice(0, 2);
+  }
+
+  function fixCards(matches, raw) {
     return `<h2 class="results-title">Most likely fix${matches.length > 1 ? "es" : ""}</h2>` +
       matches.map((m, i) => `<a class="fix-card result${i === 0 ? " top" : ""}" href="fix/${m.fix.slug}/">
         <span class="fix-games">${esc(m.fix.games.join(" · "))}${i === 0 ? " · best match" : ""}</span>
         <h3>${esc(m.fix.title)}</h3>
         <p>${esc(m.fix.summary)}</p>
-        <span class="matched">Matched: ${m.hits.map(h => `<code>${esc(h)}</code>`).join(" ")}</span>
+        ${(h => h.length ? `<span class="matched">Matched: ${h.map(t => `<code>${esc(t)}</code>`).join(" ")}</span>` : "")(shownHits(m.hits, raw))}
       </a>`).join("");
   }
 
@@ -268,7 +283,7 @@
   function render(matches, dec, raw, slugs) {
     let html = "";
     if (matches.length) {
-      html = fixCards(matches) + decodedCards(dec, slugs) + aiBox(true);
+      html = fixCards(matches, raw) + decodedCards(dec, slugs) + aiBox(true);
     } else if (dec.found.length) {
       html = decodedCards(dec, slugs) + `<div class="result-empty">
         <h3>No full fix page for this one yet</h3>
@@ -366,8 +381,16 @@
 
   // "Get help" / "Skip ahead" links open the review form straight away,
   // under the Still stuck? card, with an empty box for the visitor's error.
+  // build.js also writes this form straight into the page, so it's visible
+  // even before this script runs; wireDirect() hooks up its Send button.
   const directSlot = document.getElementById("get-review");
   function closeDirect() { if (directSlot) directSlot.innerHTML = ""; }
+  function wireDirect() {
+    const sf = document.querySelector("#get-review #send-error");
+    if (!sf || sf.dataset.wired) return;
+    sf.dataset.wired = "1";
+    sf.addEventListener("submit", e => sendError(e, "", { found: [] }, true));
+  }
   function openDirect() {
     if (!directSlot) return;
     if (!document.querySelector("#get-review #review-panel")) {
@@ -376,14 +399,14 @@
       const old = document.getElementById("review-slot"); // drop an AI-revealed form to avoid duplicates
       if (old) { old.innerHTML = ""; delete old.dataset.shown; }
       directSlot.innerHTML = html;
-      const sf = document.getElementById("send-error");
-      sf.addEventListener("submit", e => sendError(e, "", { found: [] }, true));
-      const t = document.getElementById("send-text");
-      if (box.value.trim()) t.value = redact(box.value.trim()).slice(0, 5000);
     }
+    wireDirect();
+    const t = document.getElementById("send-text");
+    if (box.value.trim() && !t.value.trim()) t.value = redact(box.value.trim()).slice(0, 5000);
     directSlot.scrollIntoView({ behavior: "smooth", block: "start" });
-    document.getElementById("send-text").focus({ preventScroll: true });
+    t.focus({ preventScroll: true });
   }
+  wireDirect();
 
   const newRef = () => "DMC-" + Array.from(crypto.getRandomValues(new Uint8Array(4)), n => "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[n % 32]).join("");
 
