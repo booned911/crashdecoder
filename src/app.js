@@ -353,7 +353,6 @@
         aiOut.innerHTML = `<div class="ai-answer">
           <p class="ai-label">AI suggestion · not tested by OldWolfDev</p>
           ${formatAI(data.answer)}
-          <p class="ai-foot">${window.REVIEW_URL ? "Didn't solve it? You can get a personal review below." : ""}</p>
         </div>`;
         btn.style.display = "none";
         revealReview(raw, dec);
