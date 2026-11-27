@@ -73,7 +73,7 @@ ${jsonld}
 </header>
 <main>${body}</main>
 <footer class="site-footer">
-  <div class="maker"><img src="${up}oldwolf-crest.png" alt="The Old Wolf crest" width="48" height="48" loading="lazy"><p>${esc(cfg.name)} — ${esc(cfg.authorBlurb)}${cfg.discordUrl ? ` <a class="discord-link" href="${esc(cfg.discordUrl)}" target="_blank" rel="noopener">Join The Old Wolf Development Discord</a>` : ""} <a class="discord-link" href="https://oldwolfdev.com" rel="noopener">See more from Old Wolf Development</a></p></div>
+  <div class="maker"><img src="${up}oldwolf-crest.png" alt="The Old Wolf crest" width="48" height="48" loading="lazy"><p>${esc(cfg.name)} — ${esc(cfg.authorBlurb)}${cfg.discordUrl ? ` <a class="discord-link" href="${esc(cfg.discordUrl)}" target="_blank" rel="noopener">Join The Old Wolf Development Discord</a>` : ""}${cfg.discordUrl ? " ·" : ""} <a class="discord-link" href="https://oldwolfdev.com" rel="noopener">See more from Old Wolf Development</a></p></div>
   <p class="fine"><a href="${up}disclaimer/">Disclaimer and terms of use</a> · <a href="${up}privacy/">Privacy and refund policy</a>. Use these fixes at your own risk. Not affiliated with Microsoft, Rockstar Games, Take-Two, or Cfx.re. AI suggestions are automated and not tested. Fixes marked "Standard fix" follow published steps and were not reproduced on our own PC. Some links are affiliate links; they cost you nothing extra. As an Amazon Associate, I earn from qualifying purchases.</p>
 </footer>
 </body>
