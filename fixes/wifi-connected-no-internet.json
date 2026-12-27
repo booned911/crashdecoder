@@ -3,7 +3,7 @@
     "slug": "wifi-connected-no-internet",
     "title": "Wi-Fi says Connected but there's no internet",
     "games": [
-      "Windows"
+      "Network & Audio"
     ],
     "errorCodes": [],
     "patterns": [

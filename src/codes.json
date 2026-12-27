@@ -30,7 +30,7 @@
     "Run a memory test such as Windows Memory Diagnostic or MemTest86.",
     "Update your chipset and graphics drivers."
    ],
-   "fix": "xmp-expo-memory-instability-game-crashes"
+   "fix": "xmp-expo-memory-instability-crashes"
   },
   {
    "code": "0x0000001E",
@@ -273,7 +273,7 @@
     "Check temperatures with HWiNFO.",
     "Update your BIOS and chipset drivers."
    ],
-   "fix": "xmp-expo-memory-instability-game-crashes"
+   "fix": "xmp-expo-memory-instability-crashes"
   },
   {
    "code": "0x00000133",
@@ -321,11 +321,11 @@
   {
    "code": "0xC0000005",
    "name": "Access violation",
-   "meaning": "The program tried to use memory it wasn't allowed to. This is the most common app and game crash code. The cause is usually something loaded into the program: a mod, overlay, antivirus, or a graphics driver.",
+   "meaning": "The program tried to use memory it wasn't allowed to. This is the most common Windows application crash code. The cause is usually a bad driver, a conflicting plugin/overlay, antivirus interference, or corrupted files.",
    "steps": [
     "Check which module crashed (look for 'Faulting module' in Event Viewer) — this tells you whose code failed.",
-    "Turn off overlays (Steam, Discord, NVIDIA, RivaTuner) and remove mods.",
-    "Update or clean-install your graphics driver, then verify or reinstall the program."
+    "Disable third-party overlays, plugins, or background hooks and test again.",
+    "Update or clean-install your graphics driver, then repair or reinstall the program."
    ]
   },
   {
@@ -740,7 +740,7 @@
     "ucrtbase.dll"
    ],
    "name": "Visual C++ 2015–2022 Redistributable",
-   "meaning": "This file comes with Microsoft's Visual C++ Redistributable, which many programs and games need.",
+   "meaning": "This file comes with Microsoft's Visual C++ Redistributable, which many Windows programs need.",
    "steps": [
     "Download the latest Visual C++ Redistributable from Microsoft's website.",
     "Install both the x64 and the x86 versions, then restart.",
@@ -797,23 +797,10 @@
     "xapofx1_5.dll"
    ],
    "name": "DirectX End-User Runtime",
-   "meaning": "Older games need extra DirectX files that Windows doesn't include by default.",
+   "meaning": "Older applications need extra DirectX runtime files that Windows doesn't include by default.",
    "steps": [
     "Download the 'DirectX End-User Runtime Web Installer' from Microsoft's website and run it.",
-    "Restart and launch the game again."
-   ]
-  },
-  {
-   "files": [
-    "steam_api.dll",
-    "steam_api64.dll"
-   ],
-   "name": "Steam game file",
-   "meaning": "This file belongs to the game itself. If it's missing, your antivirus probably quarantined it or the install is damaged.",
-   "steps": [
-    "Check your antivirus quarantine and restore the file.",
-    "Add the game folder to your antivirus exclusions.",
-    "Verify the game files in Steam."
+    "Restart and launch the application again."
    ]
   },
   {
@@ -823,21 +810,10 @@
     "mfreadwrite.dll"
    ],
    "name": "Windows Media Feature Pack",
-   "meaning": "Windows 'N' editions don't include media features some games and apps need.",
+   "meaning": "Windows 'N' editions don't include media features some apps need.",
    "steps": [
     "Go to Settings > System > Optional features > Add a feature.",
     "Install 'Media Feature Pack' and restart."
-   ]
-  },
-  {
-   "files": [
-    "xlive.dll"
-   ],
-   "name": "Games for Windows Live",
-   "meaning": "This game uses Microsoft's discontinued Games for Windows Live service.",
-   "steps": [
-    "Check the store page or community guides for a patched version of the game.",
-    "Don't download xlive.dll from DLL websites."
    ]
   }
  ],
@@ -946,11 +922,11 @@
     "d3d9.dll"
    ],
    "name": "DirectX",
-   "meaning": "The crash happened in DirectX, the graphics layer between the game and your GPU driver. If this file is inside the game's own folder, it's probably a mod like ReShade, not the real DirectX.",
+   "meaning": "The crash happened in DirectX, the graphics layer between the application and your GPU driver.",
    "steps": [
-    "Check the game's folder for a dxgi.dll, d3d11.dll or d3d9.dll file. If you have one, it's a mod (often ReShade); remove it to test.",
-    "Update your graphics driver.",
-    "Turn off overlays."
+    "Update or clean-install your graphics driver.",
+    "Disable screen overlays or hardware acceleration in the application and test again.",
+    "Repair or reinstall the application."
    ]
   },
   {
@@ -962,55 +938,7 @@
    "steps": [
     "Update your graphics driver.",
     "Turn off overlays, which often hook into Vulkan.",
-    "Try the game's DirectX mode instead."
-   ]
-  },
-  {
-   "files": [
-    "rtsshooks64.dll",
-    "rtsshooks.dll"
-   ],
-   "name": "RivaTuner overlay",
-   "meaning": "RivaTuner (often installed with MSI Afterburner) was hooked into the program when it crashed.",
-   "steps": [
-    "Close RivaTuner/Afterburner and test.",
-    "Update RivaTuner, or add the program to its exclusions."
-   ]
-  },
-  {
-   "files": [
-    "gameoverlayrenderer64.dll",
-    "gameoverlayrenderer.dll"
-   ],
-   "name": "Steam overlay",
-   "meaning": "The Steam overlay was hooked into the program when it crashed.",
-   "steps": [
-    "Turn off the Steam overlay for this game (right-click the game > Properties > General).",
-    "Test again."
-   ]
-  },
-  {
-   "files": [
-    "discordhook64.dll",
-    "discordhook.dll"
-   ],
-   "name": "Discord overlay",
-   "meaning": "Discord's in-game overlay was hooked into the program when it crashed.",
-   "steps": [
-    "Turn off Discord's in-game overlay (User Settings > Game Overlay).",
-    "Test again."
-   ]
-  },
-  {
-   "files": [
-    "graphics-hook64.dll",
-    "graphics-hook32.dll"
-   ],
-   "name": "OBS game capture",
-   "meaning": "OBS's game capture hook was inside the program when it crashed.",
-   "steps": [
-    "Switch OBS to Window Capture or Display Capture for this game.",
-    "Update OBS."
+    "If the application offers a DirectX or software rendering mode, try switching to that."
    ]
   },
   {
@@ -1027,18 +955,6 @@
   },
   {
    "files": [
-    "reshade64.dll",
-    "reshade32.dll"
-   ],
-   "name": "ReShade",
-   "meaning": "The ReShade graphics mod was loaded when the program crashed.",
-   "steps": [
-    "Remove or update ReShade.",
-    "Turn off heavy shaders and test again."
-   ]
-  },
-  {
-   "files": [
     "atcuf64.dll",
     "atcuf32.dll",
     "bdhkm64.dll",
@@ -1049,8 +965,7 @@
    "steps": [
     "Add the program's folder to Bitdefender's exceptions, including Advanced Threat Defense.",
     "Test again."
-   ],
-   "fix": "fivem-window-watchdog-antivirus-hang"
+   ]
   },
   {
    "files": [

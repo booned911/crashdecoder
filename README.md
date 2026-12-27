@@ -1,10 +1,10 @@
-# CrashDecoder
+# DecodeMyCrash
 
-Plain-English crash fixes for RDR2, RedM, FiveM and GTA V. A static site: no server, no database, free to host.
+Plain-English crash fixes for Windows, apps, and PC hardware by Boone Development. A static site: no server, no database, free to host.
 
 ## How it works
 
-- `fixes/*.json` — your fix library. One file per game group, each holding a list of fixes.
+- `fixes/*.json` — your fix library. One file per category group, each holding a list of fixes.
 - `build.js` — turns the fixes into a full website in `dist/` (home page, one page per fix, sitemap for Google).
 - `src/app.js` — the paste box. It matches pasted logs against each fix's `errorCodes` and `patterns` right in the visitor's browser. Nothing is uploaded.
 - `site.config.json` — site name, URL, booking link and price. Change these first.
@@ -23,7 +23,7 @@ Copy any fix block in a `fixes/*.json` file and change:
 |---|---|
 | `slug` | The page URL, lowercase-with-dashes. Must be unique. |
 | `title` | Write it the way people google it. Include the exact error text. |
-| `games` | Which games it applies to. |
+| `games` | Which PC categories it applies to (`Blue Screens`, `Drivers & GPU`, `Windows & Updates`, `Network & Audio`). |
 | `errorCodes` | Exact codes. These score highest in the matcher. |
 | `patterns` | Lowercase text snippets that appear in logs for this crash. |
 | `side` | `client` (fixable on their PC) or `server` (the server's problem). |

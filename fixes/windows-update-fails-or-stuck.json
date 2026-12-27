@@ -3,7 +3,7 @@
     "slug": "windows-update-fails-or-stuck",
     "title": "Windows Update fails or gets stuck (0x80070002, 0x800f0922, 0x80073712)",
     "games": [
-      "Windows"
+      "Windows & Updates"
     ],
     "errorCodes": [
       "0x80070002",
@@ -27,7 +27,7 @@
       "Reset the update cache. Open Terminal (Admin) and run these one at a time, pressing Enter after each: net stop wuauserv, net stop cryptSvc, net stop bits, net stop msiserver, ren C:\\Windows\\SoftwareDistribution SoftwareDistribution.old, ren C:\\Windows\\System32\\catroot2 catroot2.old, net start wuauserv, net start cryptSvc, net start bits, net start msiserver. If Windows says a .old folder already exists, delete that old folder first (or end the name with .old2) and run the line again.",
       "Restart, then go to Settings > Windows Update and click Check for updates."
     ],
-    "ifStillBroken": "Look up the failing update's KB number in Settings > Windows Update > Update history and install it by hand from the Microsoft Update Catalog (link below). Or send your error to OldWolfDev for a personal review.",
+    "ifStillBroken": "Look up the failing update's KB number in Settings > Windows Update > Update history and install it by hand from the Microsoft Update Catalog (link below). Or send your error to Boone Development for a personal review.",
     "related": [],
     "links": [
       {

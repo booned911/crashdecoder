@@ -1,8 +1,8 @@
 [
   {
     "slug": "bsod-0x139-kernel-security-check-failure",
-    "title": "Blue screen 0x139 KERNEL_SECURITY_CHECK_FAILURE while gaming",
-    "games": ["Any game", "Windows"],
+    "title": "Blue screen 0x139 KERNEL_SECURITY_CHECK_FAILURE",
+    "games": ["Blue Screens"],
     "errorCodes": ["0x139", "0x00000139", "KERNEL_SECURITY_CHECK_FAILURE"],
     "patterns": ["0x139", "0x00000139", "kernel_security_check_failure", "kernel security check failure"],
     "side": "client",
@@ -15,8 +15,8 @@
       "Update chipset and GPU drivers from the manufacturers' sites.",
       "Open an admin Command Prompt and run 'sfc /scannow', then 'DISM /Online /Cleanup-Image /RestoreHealth'."
     ],
-           "ifStillBroken": "Open the minidump (C:\\Windows\\Minidump) with WinDbg or BlueScreenView to see which driver is named, or send it to OldWolfDev for a personal review.",
-    "related": [],
+    "ifStillBroken": "Open the minidump (C:\\Windows\\Minidump) with WinDbg or BlueScreenView to see which driver is named, or send it to Boone Development for a personal review.",
+    "related": ["xmp-expo-memory-instability-crashes", "bsod-0x116-video-tdr-failure"],
     "links": [
       {"text": "MemTest86", "url": "https://www.memtest86.com/", "note": "Free. Boots from a USB stick to test your RAM."}
     ],

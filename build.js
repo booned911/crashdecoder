@@ -57,10 +57,13 @@ ${noindex ? `<meta name="robots" content="noindex">` : `<link rel="canonical" hr
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0d1117">
+<meta name="theme-color" content="#070a11">
 <link rel="icon" href="${up}favicon.ico" sizes="any">
 <link rel="icon" href="${up}icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="${up}apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="${up}styles.css?v=${VER}">
 <link rel="stylesheet" href="${up}extra.css?v=${VER}">
 <link rel="stylesheet" href="${up}design.css?v=${VER}">
@@ -68,13 +71,29 @@ ${jsonld}
 </head>
 <body>
 <header class="site-header">
-  <a class="logo" href="${up}" aria-label="${esc(cfg.name)} home"><img src="${up}logo-mark.png" alt="" width="38" height="38"><span class="logo-word">Decode<span>My</span>Crash</span></a>
-  <nav><a href="${up}fixes/">All fixes</a>${cfg.discordUrl ? `<a href="${esc(cfg.discordUrl)}" target="_blank" rel="noopener">Discord</a>` : ""}<a href="${up}#get-review" class="nav-cta">Get help</a></nav>
+  <div class="header-inner">
+    <a class="logo" href="${up}" aria-label="${esc(cfg.name)} home">
+      <img src="${up}logo-mark.png" alt="" width="36" height="36">
+      <span class="logo-word">Decode<span>My</span>Crash</span>
+    </a>
+    <nav aria-label="Primary">
+      <a href="${up}fixes/">All fixes</a>
+      <a href="${up}#get-review" class="nav-cta">Get help</a>
+    </nav>
+  </div>
 </header>
 <main>${body}</main>
 <footer class="site-footer">
-  <div class="maker"><img src="${up}oldwolf-crest.png" alt="The Old Wolf crest" width="48" height="48" loading="lazy"><p>${esc(cfg.name)} — ${esc(cfg.authorBlurb)}${cfg.discordUrl ? ` <a class="discord-link" href="${esc(cfg.discordUrl)}" target="_blank" rel="noopener">Join The Old Wolf Development Discord</a>` : ""}${cfg.discordUrl ? " ·" : ""} <a class="discord-link" href="https://oldwolfdev.com" rel="noopener">See more from Old Wolf Development</a></p></div>
-  <p class="fine"><a href="${up}disclaimer/">Disclaimer and terms of use</a> · <a href="${up}privacy/">Privacy and refund policy</a>. Use these fixes at your own risk. Not affiliated with Microsoft, Rockstar Games, Take-Two, or Cfx.re. AI suggestions are automated and not tested. Fixes marked "Standard fix" follow published steps and were not reproduced on our own PC. Some links are affiliate links; they cost you nothing extra. As an Amazon Associate, I earn from qualifying purchases.</p>
+  <div class="footer-inner">
+    <div class="maker">
+      <img src="${up}boone-mark.png" alt="Boone Development logo" width="44" height="44" loading="lazy">
+      <div>
+        <p class="maker-title">${esc(cfg.name)} <span>by Boone Development</span></p>
+        <p class="maker-desc">${esc(cfg.authorBlurb)}</p>
+      </div>
+    </div>
+    <p class="fine"><a href="${up}disclaimer/">Disclaimer &amp; terms</a> · <a href="${up}privacy/">Privacy &amp; refund policy</a> · © 2026 Boone Development. Use these fixes at your own risk. Not affiliated with Microsoft, NVIDIA, AMD, or Intel. AI suggestions are automated and not tested. Fixes marked "Standard fix" follow published steps and were not reproduced on our own PC. Some links are affiliate links; they cost you nothing extra. As an Amazon Associate, I earn from qualifying purchases.</p>
+  </div>
 </footer>
 </body>
 </html>`;
@@ -88,7 +107,7 @@ function directReviewForm() {
   if (!cfg.web3formsKey || !cfg.reviewUrl) return "";
   return `<div class="nomatch-send direct-review" id="review-panel">
       <h4>Get a personal review</h4>
-      <p>For ${esc(cfg.reviewPrice)}, OldWolfDev will research your error and email you a fix within ${esc(cfg.reviewTime)}. If I can't find one, you get a full refund.</p>
+      <p>For ${esc(cfg.reviewPrice)}, Boone Development will research your error and email you a fix within ${esc(cfg.reviewTime)}. If I can't find one, you get a full refund.</p>
       <p class="send-privacy">Only what's in the box below and your email are sent. Personal details we could spot are already removed; check for anything else you'd rather not share.</p>
       <form id="send-error" class="decoder nomatch-form" autocomplete="off">
         <label for="send-text" class="sr-only">Error to send</label>
@@ -108,9 +127,10 @@ function directReviewForm() {
 function reviewCard(id = "", depth = 0) {
   const up = depth ? "../".repeat(depth) : "./";
   return `<section class="book-card"${id ? ` id="${id}"` : ""}>
-  <div>
+  <div class="book-copy">
+    <p class="eyebrow">Personal Review</p>
     <h2>Still stuck?</h2>
-    <p>Paste your error in the box at the top and click <strong>Decode my crash</strong>. If no fix comes up, click <strong>AI suggestions</strong>. If that doesn't solve it either, get a ${esc(cfg.reviewPrice)} personal review from OldWolfDev, answered by email within ${esc(cfg.reviewTime)}. No fix, full refund.</p>
+    <p>Paste your error in the box at the top and click <strong>Decode my crash</strong>. If no fix comes up, try <strong>AI suggestions</strong>. If that doesn't solve it either, get a ${esc(cfg.reviewPrice)} personal review from Boone Development, answered by email within ${esc(cfg.reviewTime)}. No fix, full refund.</p>
   </div>
   <div class="book-actions">
     <a class="btn" href="${up}#decoder">Decode my crash</a>
@@ -119,23 +139,27 @@ function reviewCard(id = "", depth = 0) {
 </section>${depth === 0 ? `\n<div id="get-review">${directReviewForm()}</div>` : ""}`;
 }
 
-// Group each fix under the games people pick from. "Any game" and "Windows" fixes share one group.
-const GAME_KEYS = { "fivem": "fivem", "redm": "redm", "red dead redemption 2": "rdr2", "gta v": "gtav", "any game": "windows", "windows": "windows" };
-const gameKeys = f => [...new Set(f.games.map(g => GAME_KEYS[g.toLowerCase()]).filter(Boolean))];
-const GAME_TILES = [
-  { key: "fivem", name: "FiveM" },
-  { key: "redm", name: "RedM" },
-  { key: "rdr2", name: "Red Dead Redemption 2" },
-  { key: "gtav", name: "GTA V" },
-  { key: "windows", name: "Windows and any game" }
+// Group each fix under its Windows/PC troubleshooting category.
+const CAT_KEYS = {
+  "blue screens": "bsod",
+  "drivers & gpu": "drivers",
+  "windows & updates": "windows",
+  "network & audio": "network"
+};
+const catKeys = f => [...new Set(f.games.map(g => CAT_KEYS[g.toLowerCase()]).filter(Boolean))];
+const CAT_TILES = [
+  { key: "bsod", name: "Blue Screens" },
+  { key: "drivers", name: "Drivers & GPU" },
+  { key: "windows", name: "Windows & Updates" },
+  { key: "network", name: "Network & Audio" }
 ];
-const countFor = key => fixes.filter(f => gameKeys(f).includes(key)).length;
+const countFor = key => fixes.filter(f => catKeys(f).includes(key)).length;
 
-const fixCard = (f, depth) => `<a class="fix-card" data-games="${gameKeys(f).join(" ")}" href="${"../".repeat(depth)}fix/${f.slug}/">
+const fixCard = (f, depth) => `<a class="fix-card" data-games="${catKeys(f).join(" ")}" href="${"../".repeat(depth)}fix/${f.slug}/">
   <span class="fix-games">${esc(f.games.join(" · "))}</span>
   <h3>${esc(f.title)}</h3>
   <p>${esc(f.summary)}</p>
-  ${sideBadge(f.side)}
+  <div class="fix-card-foot">${sideBadge(f.side)}<span class="fix-arrow" aria-hidden="true">→</span></div>
 </a>`;
 
 function write(rel, content) {
@@ -147,7 +171,7 @@ function write(rel, content) {
 // ---------- build ----------
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
-for (const f of ["styles.css", "extra.css", "design.css", "app.js", "codes.json", "logo.svg", "icon.svg", "favicon.ico", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "logo-mark.png", "og-image.png", "oldwolf-crest.png"]) {
+for (const f of ["styles.css", "extra.css", "design.css", "app.js", "codes.json", "logo.svg", "icon.svg", "favicon.ico", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "logo-mark.png", "og-image.png", "boone-mark.png"]) {
   fs.copyFileSync(path.join(ROOT, "src", f), path.join(OUT, f));
 }
 
@@ -165,24 +189,30 @@ write("fixes.json", JSON.stringify(fixes.map(f => ({
 // home
 write("index.html", layout({
   title: `${cfg.name} — ${cfg.tagline}`,
-  description: "Free fixes for Windows, app and game crashes. Paste a blue screen code, error message or crash log and get plain-English steps to fix it.",
+  description: "Free fixes for Windows, app, and PC hardware crashes. Paste a blue screen code, error message or crash log and get plain-English steps to fix it.",
   canonical: cfg.url + "/",
   body: `
 <section class="hero">
-  <h1><span>Paste the crash.</span> <span>Get a plain-English fix.</span></h1>
-  <p class="lede">Free fixes for Windows, app and game crashes: blue screens, missing DLLs, update errors, and games like FiveM, RedM, RDR2 and GTA V. Nothing to download.</p>
+  <p class="hero-pill"><span class="pill-dot" aria-hidden="true"></span>Free diagnostic tool · ${fixes.length} tested fixes</p>
+  <h1><span>Paste the crash.</span> <span class="h1-accent">Get a plain-English fix.</span></h1>
+  <p class="lede">Instant fixes for Windows, app, and PC hardware issues — blue screens, missing DLLs, display driver resets, failed updates, Wi-Fi drops, and audio problems. Nothing to download.</p>
   <div class="trace" aria-hidden="true">
-    <svg viewBox="0 0 960 90" preserveAspectRatio="none">
-      <path class="t-crash" pathLength="1" d="M0 56 H300 L318 56 L334 18 L356 78 L376 8 L398 70 L414 40 L430 56 H470"/>
-      <path class="t-glow" pathLength="1" d="M470 56 L498 74 L560 22 H960"/>
-      <path class="t-fixed" pathLength="1" d="M470 56 L498 74 L560 22 H960"/>
-      <path class="t-core" pathLength="1" d="M470 56 L498 74 L560 22 H960"/>
-      <path class="t-spark" pathLength="1" d="M0 56 H300 L318 56 L334 18 L356 78 L376 8 L398 70 L414 40 L430 56 H470 L498 74 L560 22 H960"/>
+    <svg viewBox="0 0 960 76" preserveAspectRatio="none">
+      <path class="t-crash" pathLength="1" d="M0 46 H300 L318 46 L334 14 L356 66 L376 8 L398 58 L414 34 L430 46 H470"/>
+      <path class="t-glow" pathLength="1" d="M470 46 L498 62 L560 18 H960"/>
+      <path class="t-fixed" pathLength="1" d="M470 46 L498 62 L560 18 H960"/>
+      <path class="t-core" pathLength="1" d="M470 46 L498 62 L560 18 H960"/>
+      <path class="t-spark" pathLength="1" d="M0 46 H300 L318 46 L334 14 L356 66 L376 8 L398 58 L414 34 L430 46 H470 L498 62 L560 18 H960"/>
     </svg>
   </div>
   <form id="decoder" class="decoder" autocomplete="off">
+    <div class="decoder-bar">
+      <span class="bar-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="bar-title">crash-decoder · local matcher</span>
+      <span class="bar-badge">Runs in your browser</span>
+    </div>
     <label for="log" class="sr-only">Crash log or error message</label>
-    <textarea id="log" rows="7" placeholder="Paste your error message, blue screen code or crash log here…&#10;&#10;Examples: 0x0000007E · VCRUNTIME140.dll was not found · 0xc0000005 · ERR_GFX_D3D_DEFERRED_MEM"></textarea>
+    <textarea id="log" rows="7" placeholder="Paste your error message, blue screen code or crash log here…&#10;&#10;Examples: 0x0000007E · VCRUNTIME140.dll was not found · 0xc0000005 · VIDEO_TDR_FAILURE"></textarea>
     <div class="decoder-actions">
       <button class="btn" type="submit">Decode my crash</button>
       <button class="btn btn-ghost" type="button" id="clear">Clear</button>
@@ -190,19 +220,29 @@ write("index.html", layout({
   </form>
   <div id="results" aria-live="polite"></div>
   <ul class="facts">
-    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span><strong>${fixes.length} fixes, each tested on a real PC.</strong> No guessing, no copy-paste from forums.</span></li>
-    <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><span><strong>Your log stays in your browser</strong> unless you choose to send it.</span></li>
-    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 018-8 8 8 0 017.3 4.7M20 12a8 8 0 01-8 8 8 8 0 01-7.3-4.7"/><path d="M19.5 4v4.5H15M4.5 20v-4.5H9"/></svg><span><strong>Can't find it? Get a personal review for ${esc(cfg.reviewPrice)}.</strong> Refund if there's no fix.</span></li>
+    <li><span class="fact-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><span><strong>${fixes.length} fixes, tested on a real PC.</strong> No guessing, no copy-paste from forums.</span></li>
+    <li><span class="fact-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></span><span><strong>Your log stays in your browser</strong> unless you choose to send it.</span></li>
+    <li><span class="fact-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 018-8 8 8 0 017.3 4.7M20 12a8 8 0 01-8 8 8 8 0 01-7.3-4.7"/><path d="M19.5 4v4.5H15M4.5 20v-4.5H9"/></svg></span><span><strong>Can't find it? Personal review for ${esc(cfg.reviewPrice)}.</strong> Full refund if no fix is found.</span></li>
   </ul>
 </section>
-<section class="section" id="games">
-  <h2>Browse by game</h2>
-  <div class="games">${GAME_TILES.map(g => `<a class="game-tile t-${g.key}" href="fixes/#${g.key}"><strong>${esc(g.name)}</strong><span>${countFor(g.key)} fixes</span></a>`).join("")}</div>
+<section class="section" id="categories">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">Categories</p>
+      <h2>Browse by category</h2>
+    </div>
+  </div>
+  <div class="games">${CAT_TILES.map(g => `<a class="game-tile t-${g.key}" href="fixes/#${g.key}"><strong>${esc(g.name)}</strong><span>${countFor(g.key)} fixes</span></a>`).join("")}</div>
 </section>
 <section class="section">
-  <h2>Common fixes</h2>
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">Library</p>
+      <h2>Common fixes</h2>
+    </div>
+    <a class="section-link" href="fixes/">Browse all ${fixes.length} fixes →</a>
+  </div>
   <div class="grid">${fixes.slice(0, 6).map(f => fixCard(f, 0)).join("")}</div>
-  <p><a href="fixes/">Browse all ${fixes.length} fixes →</a></p>
 </section>
 ${reviewCard("review")}
 <script>window.FORM_KEY=${JSON.stringify(cfg.web3formsKey || "")};window.REVIEW_URL=${JSON.stringify(cfg.reviewUrl || "")};window.REVIEW_PRICE=${JSON.stringify(cfg.reviewPrice || "")};window.REVIEW_TIME=${JSON.stringify(cfg.reviewTime || "")};window.ASSET_V=${JSON.stringify(VER)};</script>
@@ -212,12 +252,14 @@ ${reviewCard("review")}
 // all fixes
 write("fixes/index.html", layout({
   title: `All crash fixes — ${cfg.name}`,
-  description: `Every crash fix on ${cfg.name}, grouped by game.`,
+  description: `Every crash fix on ${cfg.name}, grouped by category.`,
   canonical: cfg.url + "/fixes/",
   depth: 1,
-  body: `<section class="section"><h1>All crash fixes</h1>
-  <nav class="filters" aria-label="Filter fixes by game">
-    <a class="chip" href="#all" data-filter="all">All ${fixes.length}</a>${GAME_TILES.map(g => `<a class="chip" href="#${g.key}" data-filter="${g.key}">${esc(g.name)} ${countFor(g.key)}</a>`).join("")}
+  body: `<section class="section">
+  <p class="eyebrow">Fix Library</p>
+  <h1 class="page-title">All crash fixes</h1>
+  <nav class="filters" aria-label="Filter fixes by category">
+    <a class="chip" href="#all" data-filter="all">All ${fixes.length}</a>${CAT_TILES.map(g => `<a class="chip" href="#${g.key}" data-filter="${g.key}">${esc(g.name)} ${countFor(g.key)}</a>`).join("")}
   </nav>
   <div class="grid" id="fix-grid">${fixes.map(f => fixCard(f, 1)).join("")}</div></section>${reviewCard("", 1)}
 <script>
@@ -263,7 +305,6 @@ for (const f of fixes) {
   <p class="note risk">Back up anything important before you start. You follow these steps at your own risk. <a href="../../disclaimer/">Read the disclaimer</a>.</p>
   ${Array.isArray(f.links) && f.links.length ? `<h2>Tools and downloads</h2><ul class="tool-links">${f.links.map(l => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.text)}</a>${l.note ? `<span>${esc(l.note)}</span>` : ""}</li>`).join("")}</ul>` : ""}
   ${f.ifStillBroken ? `<h2>Still broken?</h2><p>${esc(f.ifStillBroken)}</p>` : ""}
-  ${cfg.discordUrl ? `<p class="note discord-note">Not fixed? Ask in the <a href="${esc(cfg.discordUrl)}" target="_blank" rel="noopener">Old Wolf Development Discord</a> and tell us what worked. Never post passwords or private information.</p>` : ""}
   ${f.affiliate ? `<aside class="affiliate"><p>${esc(f.affiliate.text)}</p><a href="${esc(f.affiliate.url)}" target="_blank" rel="sponsored noopener">See options on Amazon →</a><p class="aff-note">Affiliate link: I may earn a small commission at no extra cost to you.</p></aside>` : ""}
   ${related.length ? `<h2>Related fixes</h2><div class="grid">${related.map(r => fixCard(r, 2)).join("")}</div>` : ""}
 </article>
@@ -278,16 +319,17 @@ write("disclaimer/index.html", layout({
   depth: 1,
   body: `
 <article class="fix">
+  <p class="eyebrow">Legal</p>
   <h1>Disclaimer and terms of use</h1>
   <p class="lede">The short version: the fixes here are general help, not a guarantee. Back up your files and use them at your own risk.</p>
-  <p><em>Last updated: November 2026.</em> This site, ${esc(cfg.name)}, is run by Doug of Old Wolf Development ("OldWolfDev", "we", "us"). By using the site you agree to these terms. If you don't agree, please don't use the site.</p>
+  <p class="note"><em>Last updated: December 2026.</em> This site, ${esc(cfg.name)}, is run by Doug Boone of Boone Development ("Boone Development", "we", "us"). By using the site you agree to these terms. If you don't agree, please don't use the site.</p>
 
   <h2>1. General information only</h2>
-  <p>The fixes, explanations and error decoder on this site are published in good faith for general information. They are not professional IT, engineering, legal or financial advice, and they are not a substitute for a qualified technician who can look at your PC in person. Every computer, game version, mod setup and server is different, so a step that works for one person may not work for you.</p>
+  <p>The fixes, explanations and error decoder on this site are published in good faith for general information. They are not professional IT, engineering, legal or financial advice, and they are not a substitute for a qualified technician who can look at your PC in person. Every computer, Windows build, driver setup and hardware configuration is different, so a step that works for one person may not work for you.</p>
 
   <h2>2. You use the fixes at your own risk</h2>
-  <p>Many fixes ask you to change settings, run system commands, install or remove drivers, edit game or server files, change BIOS settings or reinstall software. Doing these things carries risk, including loss of data, loss of game progress or saves, loss of mods or server configuration, account problems, voided warranties, and a PC or game that won't start. You are responsible for deciding whether a step is right for you.</p>
-  <p>Before you start, back up anything you can't afford to lose. Stop if a step doesn't match what you see on screen. If you aren't comfortable with a step, ask a qualified technician. Do not follow a fix if you believe it could damage your hardware or breach your game's, server's or platform's rules.</p>
+  <p>Many fixes ask you to change settings, run system commands, install or remove drivers, edit configuration files, change BIOS settings or reinstall software. Doing these things carries risk, including loss of data, loss of files or settings, account problems, voided warranties, and a PC or application that won't start. You are responsible for deciding whether a step is right for you.</p>
+  <p>Before you start, back up anything you can't afford to lose. Stop if a step doesn't match what you see on screen. If you aren't comfortable with a step, ask a qualified technician. Do not follow a fix if you believe it could damage your hardware.</p>
 
   <h2>3. "Standard fix" labels and tested fixes</h2>
   <p>Fixes marked "Standard fix" follow commonly published steps and the sources listed on the page. We have not reproduced that exact error on our own PC. Other fixes were tested on a real PC, but that doesn't mean they will work on yours. We don't promise that any fix will resolve your problem.</p>
@@ -296,10 +338,10 @@ write("disclaimer/index.html", layout({
   <p>The AI helper produces automated suggestions. They have not been tested or reviewed by a person, and they can be wrong. Treat them as ideas to check, not instructions to follow blindly.</p>
 
   <h2>5. No warranty</h2>
-  <p>To the fullest extent permitted by law, this site and everything on it are provided "as is" and "as available", without warranties of any kind, express or implied, including any warranty of accuracy, completeness, reliability, availability, fitness for a particular purpose or non-infringement. Software, games and websites change often, and information here may be out of date.</p>
+  <p>To the fullest extent permitted by law, this site and everything on it are provided "as is" and "as available", without warranties of any kind, express or implied, including any warranty of accuracy, completeness, reliability, availability, fitness for a particular purpose or non-infringement. Software, operating systems and websites change often, and information here may be out of date.</p>
 
   <h2>6. Limit of liability</h2>
-  <p>To the fullest extent permitted by law, OldWolfDev and its owner, contributors and affiliates will not be liable for any loss or damage of any kind that comes from using, or being unable to use, this site or its fixes. That includes direct, indirect, incidental, consequential or special loss, loss of data, saves, mods, profits or account access, and damage to any computer, console, game or server, even if we were told it was possible. Where the law doesn't allow a particular exclusion, our liability is limited to the smallest amount the law allows, and for paid reviews it will not exceed the amount you paid for that review. Nothing in these terms limits any right you have that the law doesn't allow to be limited.</p>
+  <p>To the fullest extent permitted by law, Boone Development and its owner, contributors and affiliates will not be liable for any loss or damage of any kind that comes from using, or being unable to use, this site or its fixes. That includes direct, indirect, incidental, consequential or special loss, loss of data, files, profits or account access, and damage to any computer, device or software, even if we were told it was possible. Where the law doesn't allow a particular exclusion, our liability is limited to the smallest amount the law allows, and for paid reviews it will not exceed the amount you paid for that review. Nothing in these terms limits any right you have that the law doesn't allow to be limited.</p>
 
   <h2>7. Paid reviews</h2>
   <p>A paid review is a personal look at the details you send. We will answer by email within the time shown on the site and, as stated on the site, refund you if we can't find a fix. A review is the same kind of general help as the rest of the site. It does not guarantee a result and the limits above still apply. Payments are handled by Stripe, and we don't see or store your card details. Refund details are in our <a href="../privacy/#refunds">Privacy and refund policy</a>.</p>
@@ -308,17 +350,17 @@ write("disclaimer/index.html", layout({
   <p>The paste-box decoder compares your error text to our fixes in your browser. If you use AI suggestions, the text you pasted is sent to our AI service to produce a reply. If you request a review, what you enter is sent to us through a form service. Please don't paste passwords, payment details, personal data or anything private into the site. We use Cloudflare's analytics to count visits. We use what you send only to answer your request and to improve the site, and we don't sell it. By sending us information you confirm you're allowed to share it. The full details are in our <a href="../privacy/">Privacy and refund policy</a>.</p>
 
   <h2>9. Other companies, links and affiliate disclosure</h2>
-  <p>${esc(cfg.name)} is an independent site. We are not affiliated with, endorsed by or sponsored by Microsoft, Rockstar Games, Take-Two Interactive, Cfx.re (FiveM and RedM), Valve, Riot Games, Epic Games, NVIDIA, AMD, or any other company named here. All product names, game titles and trademarks belong to their owners and are used only to say what a fix is about.</p>
+  <p>${esc(cfg.name)} is an independent site. We are not affiliated with, endorsed by or sponsored by Microsoft, NVIDIA, AMD, Intel, or any other company named here. All product names and trademarks belong to their owners and are used only to say what a fix is about.</p>
   <p>Links to other sites and downloads are for convenience. We don't control them and can't promise they are accurate or safe, so use your own judgment and download software only from the official source. Some links are affiliate links. If you buy through one we may earn a commission at no extra cost to you. As an Amazon Associate we earn from qualifying purchases.</p>
 
   <h2>10. Our content</h2>
-  <p>The text, design and code on this site belong to OldWolfDev unless stated otherwise. You may link to us and share short excerpts with a link back. Please don't copy whole pages or the fix library without asking.</p>
+  <p>The text, design and code on this site belong to Boone Development unless stated otherwise. You may link to us and share short excerpts with a link back. Please don't copy whole pages or the fix library without asking.</p>
 
   <h2>11. Changes</h2>
   <p>We may change the site, the fixes and these terms at any time. The date at the top shows the last update, and continuing to use the site means you accept the current version.</p>
 
   <h2>12. Contact</h2>
-  <p>Questions about these terms? Email <a href="mailto:oldwolfdev@gmail.com">oldwolfdev@gmail.com</a>.</p>
+  <p>Questions about these terms? Reach out through the <a href="../#get-review">review form on the home page</a> or reply directly to any review email from Boone Development.</p>
 </article>`
 }));
 
@@ -329,9 +371,10 @@ write("privacy/index.html", layout({
   depth: 1,
   body: `
 <article class="fix">
+  <p class="eyebrow">Legal</p>
   <h1>Privacy and refund policy</h1>
   <p class="lede">The short version: you can use the fixes and the decoder without giving us anything. If you send us an error or pay for a review, we use it to help you, and we don't sell it.</p>
-  <p><em>Last updated: November 2026.</em> ${esc(cfg.name)} is run by Doug of Old Wolf Development ("OldWolfDev", "we", "us"). This page covers privacy and refunds. Our <a href="../disclaimer/">disclaimer and terms of use</a> cover everything else.</p>
+  <p class="note"><em>Last updated: December 2026.</em> ${esc(cfg.name)} is run by Doug Boone of Boone Development ("Boone Development", "we", "us"). This page covers privacy and refunds. Our <a href="../disclaimer/">disclaimer and terms of use</a> cover everything else.</p>
 
   <h2>1. If you only browse and paste</h2>
   <p>Reading fix pages and using the paste-box decoder needs no account and no personal details. The decoder matches your pasted text against our fixes inside your own browser, so that text stays on your device unless you choose to use AI suggestions or request a review. Before text leaves your browser, we remove common personal details such as your Windows username in file paths, email addresses, IP addresses and PC names. This cleanup is automatic and isn't perfect, so please check what you paste.</p>
@@ -344,7 +387,7 @@ write("privacy/index.html", layout({
   <p>If you press the AI suggestions button, your pasted text (after the cleanup above, and cut to a maximum length) is sent to our server function, which asks Cloudflare's Workers AI service to write a reply. We don't save what you pasted. To keep repeat questions fast and cheap, the AI's reply is cached for up to 7 days under a scrambled code made from the question, and then it expires. AI replies are automated and untested, as explained in the disclaimer.</p>
 
   <h2>4. Sending us an error or requesting a review</h2>
-  <p>If you use the "Send to OldWolfDev" form or ask for a paid review, we collect what you enter: the error text, your email address, the game we detected (if any), what the decoder found, which page you were on, and a reference code. The form is delivered to us by Web3Forms, which emails it to our inbox. We use this only to answer you, handle payment and refunds, and improve the site (for example, by writing a new fix for an error many people hit). If we publish a fix based on an error you sent, we won't use your name or email.</p>
+  <p>If you use the personal review form, we collect what you enter: the error text, your email address, what the decoder found, which page you were on, and a reference code. The form is delivered to us by Web3Forms, which emails it to our inbox. We use this only to answer you, handle payment and refunds, and improve the site (for example, by writing a new fix for an error many people hit). If we publish a fix based on an error you sent, we won't use your name or email.</p>
   <p>We keep review emails for as long as we need to answer you, deal with any refund and keep basic records. You can ask us to delete your request at any time (see section 8).</p>
   <p>Please don't paste passwords, payment details or other private information into the site.</p>
 
@@ -358,24 +401,24 @@ write("privacy/index.html", layout({
     <li>We only review requests that have been paid. If you send the form but don't pay, we won't review it, and you won't be charged.</li>
     <li>If we can't find a fix for your problem, you get a full refund. You don't have to argue your case.</li>
     <li>We send the refund to the card you paid with, through Stripe. How long it takes to show up depends on your bank, and is commonly 5 to 10 business days.</li>
-    <li>A review gives you our best advice, but we can't promise a particular result. If we send you a fix and it doesn't work on your PC, email us and we'll look at it.</li>
+    <li>A review gives you our best advice, but we can't promise a particular result. If we send you a fix and it doesn't work on your PC, reply to our email and we'll look at it.</li>
   </ul>
-  <p>To ask about a refund, email <a href="mailto:oldwolfdev@gmail.com">oldwolfdev@gmail.com</a> and include your reference code (it looks like DMC-XXXX) or the email you paid with.</p>
+  <p>To ask about a refund, reply to your review email or Stripe receipt and include your reference code (it looks like DMC-XXXX) or the email you paid with.</p>
 
   <h2>7. Who we share data with</h2>
-  <p>We don't sell your information and we don't share it for advertising. It passes through the companies that run the site: Cloudflare (hosting, analytics and AI), Web3Forms (the contact and review form) and Stripe (payments). We may also disclose information if the law requires it. Our Discord server is run on Discord, which has its own privacy policy, and anything you post there is visible to other members.</p>
+  <p>We don't sell your information and we don't share it for advertising. It passes through the companies that run the site: Cloudflare (hosting, analytics and AI), Web3Forms (the contact and review form) and Stripe (payments). We may also disclose information if the law requires it.</p>
 
   <h2>8. Your choices</h2>
-  <p>You can ask us what we hold about you, ask us to correct it, or ask us to delete it by emailing <a href="mailto:oldwolfdev@gmail.com">oldwolfdev@gmail.com</a> from the address you used. We'll answer within a reasonable time. Stripe may need to keep payment records longer than we do for its own legal reasons.</p>
+  <p>You can ask us what we hold about you, ask us to correct it, or ask us to delete it by replying to any review email from the address you used. We'll answer within a reasonable time. Stripe may need to keep payment records longer than we do for its own legal reasons.</p>
 
   <h2>9. Children</h2>
-  <p>This site is for general audiences, but it isn't aimed at children under 13, and we don't knowingly collect their information. If you think a child has sent us personal details, email us and we'll delete them.</p>
+  <p>This site is for general audiences, but it isn't aimed at children under 13, and we don't knowingly collect their information. If you think a child has sent us personal details, let us know and we'll delete them.</p>
 
   <h2>10. Changes</h2>
   <p>We may update this page as the site changes. The date at the top shows the last update.</p>
 
   <h2>11. Contact</h2>
-  <p>Questions about privacy or refunds? Email <a href="mailto:oldwolfdev@gmail.com">oldwolfdev@gmail.com</a>.</p>
+  <p>Questions about privacy or refunds? Reply to any review email from Boone Development or reach out via the <a href="../#get-review">review form</a>.</p>
 </article>`
 }));
 
@@ -390,11 +433,12 @@ write("404.html", layout({
   noindex: true,
   body: `
 <article class="fix">
+  <p class="eyebrow">404</p>
   <h1>Page not found</h1>
   <p class="lede">Sorry, there's no page at this address. It may have moved, or the link may have a typo.</p>
   <p>Here's where to go next:</p>
-  <p><a class="btn" href="/#decoder">Decode my crash</a> <a class="btn btn-ghost" href="/fixes/">Browse all fixes</a></p>
-  <p>The decoder on the home page lets you paste your error or crash log and get a plain-English fix. All fixes lists every tested fix, grouped by game.</p>
+  <p class="decoder-actions"><a class="btn" href="/#decoder">Decode my crash</a> <a class="btn btn-ghost" href="/fixes/">Browse all fixes</a></p>
+  <p>The decoder on the home page lets you paste your error or crash log and get a plain-English fix. All fixes lists every tested fix, grouped by category.</p>
 </article>`
 }));
 

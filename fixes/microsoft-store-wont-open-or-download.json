@@ -3,7 +3,7 @@
     "slug": "microsoft-store-wont-open-or-download",
     "title": "Microsoft Store won't open, or downloads and installs fail",
     "games": [
-      "Windows"
+      "Windows & Updates"
     ],
     "errorCodes": [
       "0x80131500"

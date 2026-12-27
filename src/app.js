@@ -2,7 +2,7 @@
 // 1) Matches pasted text against the written fix library.
 // 2) Decodes known Windows error formats (stop codes, crash codes, update codes,
 //    missing DLLs, faulting modules) using codes.json.
-// 3) Offers opt-in AI suggestions (sent to /api/ai) and a "Send to OldWolfDev" form.
+// 3) Offers opt-in AI suggestions (sent to /api/ai) and a "Get a personal review" form.
 // Matching and decoding run entirely in the browser. Text only leaves the browser
 // if the visitor clicks the AI button or sends the form, and personal details are
 // stripped first.
@@ -145,14 +145,6 @@
 
   // ---------- no-match helpers ----------
 
-  function gameHint(text) {
-    if (/redm|rdr3|citizenfx.*rdr/i.test(text)) return "RedM";
-    if (/fivem|citizenfx|cfx\.re|gta5_b\d+/i.test(text)) return "FiveM";
-    if (/red dead|rdr2/i.test(text)) return "RDR2";
-    if (/gta ?v|gta5|grand theft auto/i.test(text)) return "GTA V";
-    return "";
-  }
-
   function keyLine(raw) {
     const errCode = raw.match(/\bERR_[A-Z0-9_]{3,}\b/i);
     if (errCode) return errCode[0];
@@ -172,15 +164,12 @@
 
   function searchLinks(raw) {
     const line = keyLine(raw);
-    const game = gameHint(raw);
     const q = encodeURIComponent(line);
-    const qGame = encodeURIComponent(game && !line.toLowerCase().includes(game.toLowerCase()) ? `${game} ${line}` : line);
     const links = [
-      { label: "Search Google", href: `https://www.google.com/search?q=${qGame}` },
-      { label: "Search Reddit", href: `https://www.reddit.com/search/?q=${qGame}` }
+      { label: "Search Google", href: `https://www.google.com/search?q=${q}` },
+      { label: "Search Microsoft Q&A", href: `https://learn.microsoft.com/en-us/search/?terms=${q}&category=QnA` },
+      { label: "Search Reddit", href: `https://www.reddit.com/search/?q=${q}` }
     ];
-    if (game === "FiveM" || game === "RedM") links.unshift({ label: "Search the Cfx.re forum", href: `https://forum.cfx.re/search?q=${q}` });
-    else links.push({ label: "Search Microsoft Q&A", href: `https://learn.microsoft.com/en-us/search/?terms=${q}&category=QnA` });
     return { line, links };
   }
 
@@ -227,7 +216,7 @@
   function aiBox(compact) {
     return `<div class="ai-box${compact ? " ai-compact" : ""}" id="ai-box">
       <h4>${compact ? "Not quite it? Ask AI for more ideas" : "Get AI suggestions"}</h4>
-      <p class="ai-note">Sends the text in the box to Cloudflare's AI service to suggest likely causes and steps. Your Windows username, PC name, email and IP addresses are removed first, and DecodeMyCrash doesn't save it. AI answers aren't tested by OldWolfDev, so double-check before changing system settings.</p>
+      <p class="ai-note">Sends the text in the box to Cloudflare's AI service to suggest likely causes and steps. Your Windows username, PC name, email and IP addresses are removed first, and DecodeMyCrash doesn't save it. AI answers aren't tested by Boone Development, so double-check before changing system settings.</p>
       <button class="btn${compact ? " btn-ghost" : ""}" type="button" id="ai-btn">Get AI suggestions</button>
       <div id="ai-out" aria-live="polite"></div>
     </div>
@@ -240,7 +229,7 @@
     const time = window.REVIEW_TIME || "48 hours";
     return `<div class="nomatch-send${direct ? " direct-review" : ""}" id="review-panel">
       <h4>${direct ? "Get a personal review" : "Didn't solve it? Get a personal review"}</h4>
-      <p>For ${esc(price)}, OldWolfDev will research your error and email you a fix within ${esc(time)}. If I can't find one, you get a full refund.</p>
+      <p>For ${esc(price)}, Boone Development will research your error and email you a fix within ${esc(time)}. If I can't find one, you get a full refund.</p>
       <p class="send-privacy">Only what's in the box below and your email are sent. Personal details we could spot are already removed; check for anything else you'd rather not share.</p>
       <form id="send-error" class="decoder nomatch-form" autocomplete="off">
         <label for="send-text" class="sr-only">Error to send</label>
@@ -351,7 +340,7 @@
       try { data = await res.json(); } catch (_) { /* blocked by rate limit returns a page, not JSON */ }
       if (res.ok && data.answer) {
         aiOut.innerHTML = `<div class="ai-answer">
-          <p class="ai-label">AI suggestion · not tested by OldWolfDev</p>
+          <p class="ai-label">AI suggestion · not tested by Boone Development</p>
           ${formatAI(data.answer)}
         </div>`;
         btn.style.display = "none";
@@ -376,7 +365,7 @@
     }
   }
 
-  // ---------- send to OldWolfDev ----------
+  // ---------- send to Boone Development ----------
 
   // "Get help" / "Skip ahead" links open the review form straight away,
   // under the Still stuck? card, with an empty box for the visitor's error.
@@ -424,7 +413,6 @@
     const buttons = document.getElementById("send-error").querySelectorAll("button");
     buttons.forEach(b => (b.disabled = true));
     status.textContent = "Sending…";
-    const game = gameHint(raw);
     const ref = newRef();
     const payload = {
       access_key: window.FORM_KEY,
@@ -434,7 +422,6 @@
       route: direct ? "Skipped ahead (did not try the AI first)" : "Tried the AI first",
       reference: ref,
       error: text,
-      game: game || "none detected",
       decoded: dec.found.map(f => `${f.code ? f.code + " " : ""}${f.name}`).join("; ") || "nothing decoded",
       search_line: keyLine(raw),
       page: location.href,

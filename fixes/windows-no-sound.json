@@ -3,8 +3,7 @@
     "slug": "windows-no-sound",
     "title": "No sound from speakers or headphones in Windows",
     "games": [
-      "Windows",
-      "Any game"
+      "Network & Audio"
     ],
     "errorCodes": [],
     "patterns": [
