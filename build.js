@@ -88,7 +88,7 @@ ${jsonld}
     <div class="maker">
       <img src="${up}boone-mark.png" alt="Boone Development logo" width="44" height="44" loading="lazy">
       <div>
-        <p class="maker-title">${esc(cfg.name)} <span>by Boone Development</span></p>
+        <p class="maker-title">${esc(cfg.name)} <span>by <a href="https://boonedev.com" rel="noopener">Boone Development</a></span></p>
         <p class="maker-desc">${esc(cfg.authorBlurb)}</p>
       </div>
     </div>
@@ -360,7 +360,7 @@ write("disclaimer/index.html", layout({
   <p>We may change the site, the fixes and these terms at any time. The date at the top shows the last update, and continuing to use the site means you accept the current version.</p>
 
   <h2>12. Contact</h2>
-  <p>Questions about these terms? Reach out through the <a href="../#get-review">review form on the home page</a> or reply directly to any review email from Boone Development.</p>
+  <p>Questions about these terms? Email <a href="mailto:doug@boonedev.com">doug@boonedev.com</a>.</p>
 </article>`
 }));
 
@@ -403,22 +403,22 @@ write("privacy/index.html", layout({
     <li>We send the refund to the card you paid with, through Stripe. How long it takes to show up depends on your bank, and is commonly 5 to 10 business days.</li>
     <li>A review gives you our best advice, but we can't promise a particular result. If we send you a fix and it doesn't work on your PC, reply to our email and we'll look at it.</li>
   </ul>
-  <p>To ask about a refund, reply to your review email or Stripe receipt and include your reference code (it looks like DMC-XXXX) or the email you paid with.</p>
+  <p>To ask about a refund, email <a href="mailto:doug@boonedev.com">doug@boonedev.com</a> and include your reference code (it looks like DMC-XXXX) or the email you paid with.</p>
 
   <h2>7. Who we share data with</h2>
   <p>We don't sell your information and we don't share it for advertising. It passes through the companies that run the site: Cloudflare (hosting, analytics and AI), Web3Forms (the contact and review form) and Stripe (payments). We may also disclose information if the law requires it.</p>
 
   <h2>8. Your choices</h2>
-  <p>You can ask us what we hold about you, ask us to correct it, or ask us to delete it by replying to any review email from the address you used. We'll answer within a reasonable time. Stripe may need to keep payment records longer than we do for its own legal reasons.</p>
+  <p>You can ask us what we hold about you, ask us to correct it, or ask us to delete it by emailing <a href="mailto:doug@boonedev.com">doug@boonedev.com</a> from the address you used. We'll answer within a reasonable time. Stripe may need to keep payment records longer than we do for its own legal reasons.</p>
 
   <h2>9. Children</h2>
-  <p>This site is for general audiences, but it isn't aimed at children under 13, and we don't knowingly collect their information. If you think a child has sent us personal details, let us know and we'll delete them.</p>
+  <p>This site is for general audiences, but it isn't aimed at children under 13, and we don't knowingly collect their information. If you think a child has sent us personal details, email <a href="mailto:doug@boonedev.com">doug@boonedev.com</a> and we'll delete them.</p>
 
   <h2>10. Changes</h2>
   <p>We may update this page as the site changes. The date at the top shows the last update.</p>
 
   <h2>11. Contact</h2>
-  <p>Questions about privacy or refunds? Reply to any review email from Boone Development or reach out via the <a href="../#get-review">review form</a>.</p>
+  <p>Questions about privacy or refunds? Email <a href="mailto:doug@boonedev.com">doug@boonedev.com</a>.</p>
 </article>`
 }));
 
