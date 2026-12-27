@@ -1,0 +1,77 @@
+[
+  {
+    "slug": "dns-probe-finished-nxdomain",
+    "title": "Browser error: DNS_PROBE_FINISHED_NXDOMAIN or \"DNS server isn't responding\"",
+    "games": ["Network & Audio"],
+    "errorCodes": ["DNS_PROBE_FINISHED_NXDOMAIN", "DNS_PROBE_FINISHED_BAD_CONFIG", "ERR_NAME_NOT_RESOLVED"],
+    "patterns": ["dns_probe_finished_nxdomain", "dns_probe_finished_bad_config", "err_name_not_resolved", "dns server isn't responding", "dns server is not responding"],
+    "side": "client",
+    "summary": "Your browser couldn't translate the website name into an IP address. Usually caused by a stale DNS cache, a sluggish ISP DNS server, or a VPN/proxy setting.",
+    "cause": "DNS is the internet's phone book. If your router, ISP, or Windows DNS cache returns an outdated or failed lookup—or if a VPN or antivirus web shield blocks DNS queries—Chrome, Edge, and other browsers display DNS_PROBE_FINISHED_NXDOMAIN.",
+    "steps": [
+      "First check for a typo in the website address, and test whether the same site opens on your phone over cellular data. If it fails everywhere, the website itself is down.",
+      "Turn off any VPN, proxy, or custom DNS app temporarily and reload the page.",
+      "Flush Windows' DNS cache: open Terminal (Admin), type 'ipconfig /flushdns', and press Enter. Then run 'ipconfig /release' and 'ipconfig /renew'.",
+      "Switch to fast, reliable public DNS servers: open Settings > Network & internet > your Wi-Fi or Ethernet connection > Hardware properties > DNS server assignment > Edit > Manual > IPv4 On. Set Preferred DNS to 1.1.1.1 (Cloudflare) and Alternate DNS to 8.8.8.8 (Google), then Save.",
+      "Restart the DNS Client or reboot your router and modem (unplug for 30 seconds, plug back in, wait 2 minutes).",
+      "In Chrome or Edge, visit chrome://net-internals/#dns (or edge://net-internals/#dns) and click 'Clear host cache'."
+    ],
+    "ifStillBroken": "Check C:\\Windows\\System32\\drivers\\etc\\hosts to make sure no old entries are blocking the site, or follow the full Windows network reset steps—or send the details to Boone Development for a personal review.",
+    "related": ["wifi-connected-no-internet", "ethernet-unidentified-network-no-internet"],
+    "links": [
+      {"text": "Microsoft Support: Fix network connection issues in Windows", "url": "https://support.microsoft.com/en-us/windows/fix-wi-fi-connection-issues-in-windows-9424a1f7-6a3b-65a6-4d78-7f07eee84d2c", "note": "Official Windows networking and DNS reset commands."}
+    ],
+    "affiliate": null,
+    "basis": "standard"
+  },
+  {
+    "slug": "ethernet-unidentified-network-no-internet",
+    "title": "Ethernet says \"Unidentified network — No internet access\"",
+    "games": ["Network & Audio"],
+    "errorCodes": [],
+    "patterns": ["unidentified network", "ethernet no internet", "ethernet doesn't have a valid ip configuration", "no valid ip configuration"],
+    "side": "client",
+    "summary": "Your wired Ethernet cable is plugged in, but Windows couldn't get a valid IP address from your router. Usually caused by a stalled router/modem, a stuck DHCP address, a bad cable, or a network driver glitch.",
+    "cause": "When your PC connects over Ethernet, your router assigns it a local IP address via DHCP. If that handshake fails, Windows falls back to a self-assigned 169.254.x.x address and reports 'Unidentified network — No internet access'.",
+    "steps": [
+      "Check the link lights on the back of your PC and on the router port. If there are no lights, try a different Ethernet cable and a different LAN port on your router.",
+      "Restart your modem and router: unplug both from power for 30 seconds, plug the modem in first, wait a minute, then plug in the router.",
+      "Verify IP settings are automatic: Settings > Network & internet > Ethernet > IP assignment > Edit > make sure it is set to 'Automatic (DHCP)' (unless your network specifically requires a static IP).",
+      "Reset the Windows network stack: open Terminal (Admin) and run these one at a time: 'ipconfig /release', 'ipconfig /renew', 'ipconfig /flushdns', 'netsh winsock reset', 'netsh int ip reset'. Restart your PC afterward.",
+      "Reinstall the Ethernet driver: open Device Manager > Network adapters > right-click your Ethernet adapter (Intel, Realtek, etc.) > Uninstall device, then restart so Windows reinstalls it. Download the latest LAN driver from your motherboard maker if needed.",
+      "Temporarily disable any VPN or third-party firewall to confirm it isn't blocking DHCP."
+    ],
+    "ifStillBroken": "Run Settings > Network & internet > Advanced network settings > Network reset as a final software step. If Ethernet still gets no link light on a known-good cable, the motherboard LAN port may have failed (a USB-to-Ethernet adapter is an easy workaround).",
+    "related": ["wifi-connected-no-internet", "dns-probe-finished-nxdomain"],
+    "links": [
+      {"text": "Microsoft Support: Fix Ethernet connection problems in Windows", "url": "https://support.microsoft.com/en-us/windows/fix-ethernet-connection-problems-in-windows-2311254e-cab8-42d6-90f3-cb0b9f63645f", "note": "Official Microsoft Ethernet troubleshooting steps."}
+    ],
+    "affiliate": { "text": "A Cat 6 Ethernet cable is the easiest way to test a wired connection. Pick a length that reaches from your PC to your router.", "url": "https://www.amazon.com/s?k=cat+6+ethernet+cable&tag=oldwolfdev-20" },
+    "basis": "standard"
+  },
+  {
+    "slug": "bluetooth-missing-or-wont-connect-windows",
+    "title": "Bluetooth disappeared from Windows or won't connect to devices",
+    "games": ["Network & Audio", "Drivers & GPU"],
+    "errorCodes": [],
+    "patterns": ["bluetooth disappeared", "bluetooth missing", "bluetooth toggle missing", "bluetooth not working windows", "bluetooth won't connect"],
+    "side": "client",
+    "summary": "The Bluetooth toggle vanished from Windows Settings, or headphones and accessories refuse to pair or stay connected. A full power drain and restarting the Bluetooth Support Service fix most cases.",
+    "cause": "On many desktops and laptops, the onboard Bluetooth radio shares hardware with the Wi-Fi module over an internal USB bus. A Windows sleep/Fast Startup glitch can leave that radio powered off until the motherboard is fully drained of standby power.",
+    "steps": [
+      "Do a full power drain (this fixes the 'missing Bluetooth toggle' on most desktops and laptops): shut down Windows completely, unplug the power cable from the wall (on laptops, unplug the charger), press and hold the power button for 15–20 seconds, then plug back in and turn on.",
+      "Restart the Bluetooth Support Service: press Win+R, type 'services.msc', find 'Bluetooth Support Service', double-click it, set Startup type to Automatic, click Start (or Restart), and click OK.",
+      "Run the built-in fixer: Settings > System > Troubleshoot > Other troubleshooters > Bluetooth > Run.",
+      "Check Device Manager (right-click Start > Device Manager > View > Show hidden devices). Expand Bluetooth—if your adapter has a yellow triangle or is greyed out, right-click it > Uninstall device, then restart.",
+      "Re-pair stubborn devices cleanly: Settings > Bluetooth & devices > remove the headphones/accessory, put the accessory back into pairing mode, and add it fresh. On desktops with rear Wi-Fi/Bluetooth antennas, make sure the antennas are screwed onto the back of the motherboard—Bluetooth range drops to inches without them!",
+      "Install the latest Bluetooth driver from your PC or motherboard manufacturer's website (Intel, Realtek, or MediaTek)."
+    ],
+    "ifStillBroken": "Check BIOS settings to make sure onboard Bluetooth isn't disabled. If an internal module has died, an inexpensive USB Bluetooth 5.3 adapter is a quick plug-and-play replacement, or contact Boone Development for help.",
+    "related": ["device-manager-code-43", "windows-no-sound", "usb-device-not-recognized"],
+    "links": [
+      {"text": "Microsoft Support: Fix Bluetooth problems in Windows", "url": "https://support.microsoft.com/en-us/windows/fix-bluetooth-problems-in-windows-723e092f-03fa-858b-5c80-131ec3fba75c", "note": "Official Microsoft Bluetooth troubleshooting guide."}
+    ],
+    "affiliate": null,
+    "basis": "standard"
+  }
+]

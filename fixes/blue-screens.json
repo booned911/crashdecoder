@@ -1,0 +1,153 @@
+[
+  {
+    "slug": "bsod-irql-not-less-or-equal",
+    "title": "Blue screen 0x0000000A IRQL_NOT_LESS_OR_EQUAL or DRIVER_IRQL_NOT_LESS_OR_EQUAL (0xD1)",
+    "games": ["Blue Screens", "Drivers & GPU"],
+    "errorCodes": ["0x0000000A", "0xA", "0x000000D1", "0xD1", "IRQL_NOT_LESS_OR_EQUAL", "DRIVER_IRQL_NOT_LESS_OR_EQUAL"],
+    "patterns": ["irql_not_less_or_equal", "irql not less or equal", "driver_irql_not_less_or_equal", "driver irql not less or equal", "0x0000000a", "0x000000d1"],
+    "side": "client",
+    "summary": "A Windows driver or kernel component tried to access memory it wasn't allowed to touch. The most common causes are a buggy driver, unstable RAM, or a recent Windows or driver update.",
+    "cause": "Drivers run deep inside Windows and must follow strict memory rules. When a network, graphics, audio, or storage driver breaks those rules—or when faulty RAM corrupts the address—Windows halts immediately with this blue screen to prevent file corruption.",
+    "steps": [
+      "Look at the bottom of the blue screen (or check Event Viewer > Windows Logs > System for BugCheck) for a '.sys' file name—for example nvlddmkm.sys (NVIDIA), amdkmdag.sys (AMD), or rt640x64.sys (Realtek network). That file usually names the culprit.",
+      "If the crashes started right after installing a new driver or piece of hardware, undo that change first: open Device Manager, open the device's Properties > Driver tab, and choose Roll Back Driver if available.",
+      "Update your motherboard chipset, network, audio, and graphics drivers directly from the PC or component manufacturer's website.",
+      "Open Terminal (Admin) (right-click Start > Terminal (Admin)) and run 'DISM /Online /Cleanup-Image /RestoreHealth', then 'sfc /scannow'. Restart when both finish.",
+      "Test your RAM: press Win+R, type 'mdsched', and choose 'Restart now and check for problems'. If you have XMP/EXPO enabled in BIOS, temporarily disable it to test stability.",
+      "Temporarily uninstall recently added third-party antivirus or system tuning utilities if the crash names one of their drivers."
+    ],
+    "ifStillBroken": "Check C:\\Windows\\Minidump with WinDbg or BlueScreenView to identify the exact faulting driver, or send the minidump summary to Boone Development for a personal review.",
+    "related": ["bsod-0x139-kernel-security-check-failure", "bsod-page-fault-in-nonpaged-area", "xmp-expo-memory-instability-crashes"],
+    "links": [
+      {"text": "Microsoft Learn: Bug Check 0xA (IRQL_NOT_LESS_OR_EQUAL)", "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0xa--irql-not-less-or-equal", "note": "Official Microsoft stop code reference."},
+      {"text": "Microsoft Support: Troubleshoot blue screen errors", "url": "https://support.microsoft.com/en-us/windows/resolving-blue-screen-errors-in-windows-60b01860-58f2-be66-7516-5c45a66ae3c6", "note": "Official Windows blue screen recovery guide."}
+    ],
+    "affiliate": null,
+    "basis": "standard"
+  },
+  {
+    "slug": "bsod-critical-process-died",
+    "title": "Blue screen 0x000000EF CRITICAL_PROCESS_DIED",
+    "games": ["Blue Screens", "Windows & Updates"],
+    "errorCodes": ["0x000000EF", "0xEF", "CRITICAL_PROCESS_DIED"],
+    "patterns": ["critical_process_died", "critical process died", "0x000000ef"],
+    "side": "client",
+    "summary": "A core Windows system process crashed or stopped unexpectedly, so Windows had to shut down. Usually caused by damaged system files, a bad update, or a struggling SSD/hard drive.",
+    "cause": "Windows relies on several essential background processes (such as csrss.exe or wininit.exe) to stay running. If system file corruption, a broken driver, a failed update, or bad sectors on the boot drive kill one of those processes, Windows stops with CRITICAL_PROCESS_DIED.",
+    "steps": [
+      "Boot into Safe Mode: if Windows won't reach the desktop, force-restart during the Windows logo 3 times to trigger Automatic Repair, then choose Troubleshoot > Advanced options > Startup Settings > Restart and press 4 for Safe Mode.",
+      "Back up important files right away if you can reach Safe Mode, in case the boot drive is starting to fail.",
+      "Open Terminal (Admin) or Command Prompt (Admin) and run 'DISM /Online /Cleanup-Image /RestoreHealth', followed by 'sfc /scannow'. Restart when both finish.",
+      "Check the system drive for errors: in an admin Command Prompt, run 'chkdsk C: /f /r', type Y to schedule it on next restart, and reboot.",
+      "If the crash began immediately after a Windows update, open Troubleshoot > Advanced options > Uninstall Updates and remove the latest quality update (or use System Restore to roll back to an earlier restore point).",
+      "Check SSD/HDD health using CrystalDiskInfo or the drive maker's utility. If drive health shows Caution or Bad, replace the drive before reinstalling Windows."
+    ],
+    "ifStillBroken": "If Safe Mode and System Restore both fail, run Reset this PC (Keep my files) from Windows Recovery, or send your error details to Boone Development for a personal review.",
+    "related": ["bsod-inaccessible-boot-device", "windows-update-fails-or-stuck", "windows-100-percent-disk-usage"],
+    "links": [
+      {"text": "Microsoft Learn: Bug Check 0xEF (CRITICAL_PROCESS_DIED)", "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0xef--critical-process-died", "note": "Official Microsoft stop code documentation."},
+      {"text": "Microsoft Support: Use the System File Checker tool", "url": "https://support.microsoft.com/en-us/topic/use-the-system-file-checker-tool-to-repair-missing-or-corrupted-system-files-79aa86cb-ca52-166a-92a3-966e85d4094e", "note": "Official DISM and sfc /scannow steps."}
+    ],
+    "affiliate": null,
+    "basis": "standard"
+  },
+  {
+    "slug": "bsod-inaccessible-boot-device",
+    "title": "Blue screen 0x0000007B INACCESSIBLE_BOOT_DEVICE",
+    "games": ["Blue Screens"],
+    "errorCodes": ["0x0000007B", "0x7B", "INACCESSIBLE_BOOT_DEVICE"],
+    "patterns": ["inaccessible_boot_device", "inaccessible boot device", "0x0000007b"],
+    "side": "client",
+    "summary": "Windows lost access to the drive it boots from while starting up. Usually happens after a BIOS update or reset, a storage mode change (AHCI vs RAID/VMD), or a bad Windows update.",
+    "cause": "During startup, Windows needs the exact storage controller driver matching your BIOS setting. If a BIOS update reset SATA/NVMe mode between AHCI and RAID/Intel VMD, if a storage cable came loose, or if a Windows update damaged the boot files, Windows can't read the boot partition.",
+    "steps": [
+      "Unplug external USB drives, SD cards, and docks, then restart to make sure the PC isn't trying to boot from the wrong device.",
+      "If you recently updated or reset the BIOS (or swapped the CMOS battery), enter BIOS setup and check the Storage / SATA / Intel VMD setting. Switching between AHCI and RAID/VMD (or toggling Intel VMD Controller) to match what Windows was installed with often fixes it immediately.",
+      "Enter Windows Recovery (restart during the spinning dots 3 times) and go to Troubleshoot > Advanced options > Startup Repair.",
+      "If this started right after a Windows update, go to Troubleshoot > Advanced options > Uninstall Updates > Uninstall latest quality update.",
+      "Try Safe Mode once (Troubleshoot > Advanced options > Startup Settings > Restart > press 4). Sometimes booting into Safe Mode once lets Windows load the storage driver and boot normally afterward.",
+      "Check physical connections: with the PC powered off and unplugged, confirm the SATA data/power cables or M.2 NVMe SSD are firmly seated."
+    ],
+    "ifStillBroken": "Check in BIOS whether your boot SSD is still detected at all. If the drive disappears intermittently in BIOS, the SSD may be failing. Otherwise, send the details and PC model to Boone Development for a personal review.",
+    "related": ["bsod-critical-process-died", "windows-update-fails-or-stuck"],
+    "links": [
+      {"text": "Microsoft Learn: Troubleshoot INACCESSIBLE_BOOT_DEVICE (0x7B)", "url": "https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/stop-error-7b-or-inaccessible-boot-device-troubleshooting", "note": "Official Microsoft 0x7B recovery documentation."}
+    ],
+    "affiliate": null,
+    "basis": "standard"
+  },
+  {
+    "slug": "bsod-page-fault-in-nonpaged-area",
+    "title": "Blue screen 0x00000050 PAGE_FAULT_IN_NONPAGED_AREA",
+    "games": ["Blue Screens"],
+    "errorCodes": ["0x00000050", "0x50", "PAGE_FAULT_IN_NONPAGED_AREA"],
+    "patterns": ["page_fault_in_nonpaged_area", "page fault in nonpaged area", "0x00000050"],
+    "side": "client",
+    "summary": "Windows looked for required data in memory and couldn't find it. Most often caused by faulty RAM, a bad driver or antivirus filter, or disk corruption.",
+    "cause": "The nonpaged pool is memory that must stay loaded in RAM at all times. When a buggy driver references an invalid address, or when a failing RAM stick or corrupted disk page returns bad data, Windows halts with PAGE_FAULT_IN_NONPAGED_AREA.",
+    "steps": [
+      "Note any '.sys' file shown on the blue screen or in Event Viewer > Windows Logs > System. Update or uninstall the driver or security software that owns that file.",
+      "Test your memory: press Win+R, type 'mdsched', and restart to run Windows Memory Diagnostic (or run MemTest86 from a USB drive for a deeper check).",
+      "If you enabled XMP/EXPO in BIOS or recently added new RAM sticks, temporarily turn off XMP/EXPO and test with one matched kit.",
+      "Open Terminal (Admin) and run 'chkdsk C: /f /r' (type Y and restart) to check for bad disk sectors or NTFS file system errors.",
+      "Run 'DISM /Online /Cleanup-Image /RestoreHealth' followed by 'sfc /scannow' in Terminal (Admin) to repair Windows system files.",
+      "Check virtual memory settings: search 'View advanced system settings' > Performance Settings > Advanced > Virtual memory Change, and ensure 'Automatically manage paging file size for all drives' is checked."
+    ],
+    "ifStillBroken": "Check C:\\Windows\\Minidump with WinDbg or BlueScreenView to see which driver triggered the fault, or send the details to Boone Development for a personal review.",
+    "related": ["bsod-irql-not-less-or-equal", "bsod-0x139-kernel-security-check-failure", "xmp-expo-memory-instability-crashes"],
+    "links": [
+      {"text": "Microsoft Learn: Bug Check 0x50 (PAGE_FAULT_IN_NONPAGED_AREA)", "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x50--page-fault-in-nonpaged-area", "note": "Official Microsoft stop code documentation."}
+    ],
+    "affiliate": { "text": "Matched RAM kits run more stable than mixed sticks. Check whether your PC uses DDR4 or DDR5 before buying.", "url": "https://www.amazon.com/s?k=32gb+ram+kit+2x16gb&tag=oldwolfdev-20" },
+    "basis": "standard"
+  },
+  {
+    "slug": "bsod-system-service-exception",
+    "title": "Blue screen 0x0000003B SYSTEM_SERVICE_EXCEPTION",
+    "games": ["Blue Screens", "Drivers & GPU"],
+    "errorCodes": ["0x0000003B", "0x3B", "SYSTEM_SERVICE_EXCEPTION"],
+    "patterns": ["system_service_exception", "system service exception", "0x0000003b"],
+    "side": "client",
+    "summary": "A Windows system service hit an unexpected error, most commonly triggered by graphics drivers, webcam/capture drivers, or corrupted Windows system files.",
+    "cause": "This bugcheck occurs when kernel code running on behalf of an application encounters an unhandled exception—frequently in graphics subsystem drivers (such as win32kfull.sys, dxgkrnl.sys, or GPU drivers) or outdated security software.",
+    "steps": [
+      "Check the blue screen or Event Viewer (Windows Logs > System) for a '.sys' file name. If it points to your GPU (nvlddmkm.sys, amdkmdag.sys, igdkmd64.sys), update or clean-install the graphics driver using DDU in Safe Mode.",
+      "Install all pending Windows updates in Settings > Windows Update, including optional driver updates if you're on a laptop.",
+      "Open Terminal (Admin) and run 'DISM /Online /Cleanup-Image /RestoreHealth', then 'sfc /scannow', and restart.",
+      "Update webcam, audio, and chipset drivers from your PC or motherboard manufacturer's website (this error often happens during video calls or screen sharing).",
+      "Temporarily disable or uninstall third-party antivirus or VPN software if the crash started right after installing or updating it."
+    ],
+    "ifStillBroken": "Run Windows Memory Diagnostic ('mdsched') to rule out RAM issues, or send your minidump details to Boone Development for a personal review.",
+    "related": ["bsod-0x116-video-tdr-failure", "bsod-irql-not-less-or-equal", "display-driver-stopped-responding-recovered"],
+    "links": [
+      {"text": "Microsoft Learn: Bug Check 0x3B (SYSTEM_SERVICE_EXCEPTION)", "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x3b--system-service-exception", "note": "Official Microsoft stop code documentation."}
+    ],
+    "affiliate": null,
+    "basis": "standard"
+  },
+  {
+    "slug": "bsod-dpc-watchdog-violation",
+    "title": "Blue screen 0x00000133 DPC_WATCHDOG_VIOLATION",
+    "games": ["Blue Screens", "Drivers & GPU"],
+    "errorCodes": ["0x00000133", "0x133", "DPC_WATCHDOG_VIOLATION"],
+    "patterns": ["dpc_watchdog_violation", "dpc watchdog violation", "0x00000133"],
+    "side": "client",
+    "summary": "A driver froze or took way too long to finish a task, so Windows forced a blue screen. Usually caused by outdated SSD firmware, SATA/NVMe storage drivers, Wi-Fi drivers, or GPU drivers.",
+    "cause": "Windows uses a watchdog timer to make sure hardware drivers don't lock up the CPU. When a storage controller, NVMe SSD, Wi-Fi adapter, or graphics driver stalls past the timeout limit, Windows triggers DPC_WATCHDOG_VIOLATION.",
+    "steps": [
+      "Unplug non-essential USB devices (hubs, webcams, external drives) to rule out a stalled peripheral.",
+      "Update your SSD's firmware using the drive maker's official utility (such as Samsung Magician, Western Digital Dashboard, or Crucial Storage Executive).",
+      "Check your SATA/NVMe controller driver in Device Manager > IDE ATA/ATAPI controllers (or Storage controllers). Update chipset and storage drivers from your motherboard or laptop manufacturer.",
+      "Update your Wi-Fi / Ethernet and graphics drivers from the official manufacturer websites (use DDU in Safe Mode if the GPU driver is suspect).",
+      "Turn off Fast Startup to clear stale driver states: Control Panel > Power Options > Choose what the power buttons do > Change settings that are currently unavailable > uncheck 'Turn on fast startup' and save.",
+      "Run 'DISM /Online /Cleanup-Image /RestoreHealth' and 'sfc /scannow' in Terminal (Admin), then restart."
+    ],
+    "ifStillBroken": "Run LatencyMon to spot which driver is stalling the CPU, or send your minidump details to Boone Development for a personal review.",
+    "related": ["high-dpc-latency-stutter", "bsod-0x116-video-tdr-failure", "bsod-irql-not-less-or-equal"],
+    "links": [
+      {"text": "Microsoft Learn: Bug Check 0x133 (DPC_WATCHDOG_VIOLATION)", "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x133-dpc-watchdog-violation", "note": "Official Microsoft stop code documentation."}
+    ],
+    "affiliate": null,
+    "basis": "standard"
+  }
+]

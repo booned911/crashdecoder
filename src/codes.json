@@ -9,7 +9,8 @@
     "Update or roll back any driver you installed recently (graphics, network, audio).",
     "Turn off XMP/EXPO or any overclock and test.",
     "Run Windows Memory Diagnostic to check your RAM."
-   ]
+   ],
+   "fix": "bsod-irql-not-less-or-equal"
   },
   {
    "code": "0x00000019",
@@ -60,7 +61,8 @@
     "Do a clean graphics driver install.",
     "Update or remove recently installed security, RGB, or tuning software.",
     "Run 'sfc /scannow' and then 'DISM /Online /Cleanup-Image /RestoreHealth'."
-   ]
+   ],
+   "fix": "bsod-system-service-exception"
   },
   {
    "code": "0x0000004E",
@@ -80,7 +82,8 @@
     "Run a memory test.",
     "Turn off XMP/EXPO and test.",
     "Update or remove drivers and security software installed right before this started."
-   ]
+   ],
+   "fix": "bsod-page-fault-in-nonpaged-area"
   },
   {
    "code": "0x00000077",
@@ -110,7 +113,8 @@
     "Undo recent BIOS changes, especially the SATA mode (AHCI/RAID).",
     "Use Startup Repair from the Windows recovery screen.",
     "Check the drive's health and connections."
-   ]
+   ],
+   "fix": "bsod-inaccessible-boot-device"
   },
   {
    "code": "0x0000007E",
@@ -180,7 +184,8 @@
     "Update the driver named on the blue screen (for example, a network driver).",
     "Do a clean graphics driver install.",
     "Turn off XMP/EXPO if it keeps happening."
-   ]
+   ],
+   "fix": "bsod-irql-not-less-or-equal"
   },
   {
    "code": "0x000000ED",
@@ -200,7 +205,8 @@
     "Run 'sfc /scannow' and then 'DISM /Online /Cleanup-Image /RestoreHealth' in an admin Command Prompt.",
     "Undo recent updates or driver changes, or use System Restore.",
     "Check your drive's health."
-   ]
+   ],
+   "fix": "bsod-critical-process-died"
   },
   {
    "code": "0x000000F4",
@@ -283,7 +289,8 @@
     "Update your SSD/NVMe firmware and storage drivers.",
     "Update chipset drivers from AMD or Intel.",
     "Undo recent driver changes."
-   ]
+   ],
+   "fix": "bsod-dpc-watchdog-violation"
   },
   {
    "code": "0x00000139",
@@ -326,7 +333,8 @@
     "Check which module crashed (look for 'Faulting module' in Event Viewer) — this tells you whose code failed.",
     "Disable third-party overlays, plugins, or background hooks and test again.",
     "Update or clean-install your graphics driver, then repair or reinstall the program."
-   ]
+   ],
+   "fix": "app-crash-0xc0000005-access-violation"
   },
   {
    "code": "0xC0000006",
@@ -376,7 +384,8 @@
     "Install both the x64 and x86 versions of the latest Visual C++ Redistributable from Microsoft.",
     "Install the DirectX End-User Runtime from Microsoft.",
     "Verify or reinstall the program. Don't copy DLLs from other PCs or DLL websites."
-   ]
+   ],
+   "fix": "application-unable-to-start-0xc000007b"
   },
   {
    "code": "0xC0000135",
@@ -703,7 +712,8 @@
     "Do a clean install of the device's driver (DDU for graphics cards).",
     "Reseat the device or try another port and cable.",
     "Test it in another PC if possible to rule out hardware failure."
-   ]
+   ],
+   "fix": "device-manager-code-43"
   },
   {
    "code": "45",

@@ -1,0 +1,104 @@
+[
+  {
+    "slug": "app-crash-0xc0000005-access-violation",
+    "title": "Application crash 0xc0000005 (Access Violation)",
+    "games": ["Windows & Updates"],
+    "errorCodes": ["0xc0000005", "c0000005", "STATUS_ACCESS_VIOLATION"],
+    "patterns": ["0xc0000005", "c0000005", "access violation", "exception code: 0xc0000005"],
+    "side": "client",
+    "summary": "A Windows application tried to read or write memory it wasn't allowed to touch, so Windows closed it immediately. Usually caused by a corrupted app file, conflicting plugin or antivirus hook, bad driver, or unstable RAM.",
+    "cause": "0xc0000005 is the most common Windows application crash code in Event Viewer. Because it simply means 'invalid memory access', the real clue is the 'Faulting module name' listed right next to it in Event Viewer—which tells you whether the app itself, a graphics driver, or a third-party utility caused the crash.",
+    "steps": [
+      "Open Event Viewer (search 'Event Viewer') > Windows Logs > Application, click the red Error entry at the time of the crash, and look for 'Faulting module name'. That file name points directly to the culprit (for example nvwgf2umx.dll is NVIDIA, ucrtbase.dll is Windows C++ runtime).",
+      "Repair or reinstall the crashing application (Settings > Apps > Installed apps > three dots > Modify/Repair, or reinstall fresh).",
+      "Install or repair Microsoft's Visual C++ Redistributable (both X64 and X86) and run pending Windows updates.",
+      "Update your graphics driver cleanly (especially if the faulting module belongs to NVIDIA, AMD, Intel, or DirectX).",
+      "Open Terminal (Admin) and run 'DISM /Online /Cleanup-Image /RestoreHealth' followed by 'sfc /scannow', then restart.",
+      "Test your RAM with Windows Memory Diagnostic (Win+R > 'mdsched') if multiple unrelated applications crash with 0xc0000005."
+    ],
+    "ifStillBroken": "Copy the full Event Viewer Application Error text (including Faulting application name, Faulting module name, and Exception code) and paste it into the decoder on the home page, or send it to Boone Development for a personal review.",
+    "related": ["missing-vcruntime140-dll", "application-unable-to-start-0xc000007b", "xmp-expo-memory-instability-crashes"],
+    "links": [
+      {"text": "Microsoft: Latest supported Visual C++ Redistributable downloads", "url": "https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist", "note": "Official Microsoft runtime downloads."},
+      {"text": "Microsoft Support: Use the System File Checker tool", "url": "https://support.microsoft.com/en-us/topic/use-the-system-file-checker-tool-to-repair-missing-or-corrupted-system-files-79aa86cb-ca52-166a-92a3-966e85d4094e", "note": "Official DISM and SFC repair guide."}
+    ],
+    "affiliate": null,
+    "basis": "standard"
+  },
+  {
+    "slug": "application-unable-to-start-0xc000007b",
+    "title": "\"The application was unable to start correctly (0xc000007b)\"",
+    "games": ["Windows & Updates"],
+    "errorCodes": ["0xc000007b", "c000007b", "STATUS_INVALID_IMAGE_FORMAT"],
+    "patterns": ["0xc000007b", "unable to start correctly (0xc000007b)", "unable to start correctly 0xc000007b"],
+    "side": "client",
+    "summary": "A program tried to load a 32-bit DLL when it needed a 64-bit one (or vice versa), or a required Microsoft runtime is damaged. Reinstalling the official Visual C++ and DirectX runtimes fixes most cases.",
+    "cause": "Error 0xc000007b ('Invalid Image Format') almost always means a 32-bit / 64-bit mismatch in shared DLL files—frequently caused by missing Visual C++ Redistributables, missing .NET Framework components, or manually copying DLL files from untrusted 'DLL download' sites.",
+    "steps": [
+      "If you manually downloaded any DLL files into the app's folder or System32/SysWOW64, remove those manually dropped files first—mismatched DLLs are the #1 cause of 0xc000007b.",
+      "Install BOTH the X64 and X86 versions of Microsoft's latest Visual C++ Redistributable (link below). Choose Repair if already installed, then restart.",
+      "Install Microsoft's official DirectX End-User Runtime Web Installer if an older Windows application triggers the error.",
+      "Enable .NET Framework 3.5 if needed: search 'Turn Windows features on or off', make sure '.NET Framework 3.5' and '.NET Framework 4.8' are checked, click OK, and restart.",
+      "Uninstall and reinstall the crashing application cleanly (make sure you install the 64-bit version if you're on 64-bit Windows).",
+      "Open Terminal (Admin) and run 'DISM /Online /Cleanup-Image /RestoreHealth', then 'sfc /scannow', and restart."
+    ],
+    "ifStillBroken": "Check if the program has an official prerequisite installer in its installation folder, or send the program name and Windows version to Boone Development for a personal review.",
+    "related": ["missing-vcruntime140-dll", "app-crash-0xc0000005-access-violation"],
+    "links": [
+      {"text": "Microsoft: Latest supported Visual C++ Redistributable downloads", "url": "https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist", "note": "Install both X64 and X86 packages."},
+      {"text": "Microsoft: DirectX End-User Runtime Web Installer", "url": "https://www.microsoft.com/en-us/download/details.aspx?id=35", "note": "Official Microsoft installer for legacy DirectX DLLs."}
+    ],
+    "affiliate": null,
+    "basis": "standard"
+  },
+  {
+    "slug": "windows-100-percent-disk-usage",
+    "title": "PC painfully slow with 100% Disk Usage in Task Manager",
+    "games": ["Windows & Updates"],
+    "errorCodes": ["100% Disk Usage"],
+    "patterns": ["100% disk usage", "disk usage 100", "active time 100%", "high disk usage windows"],
+    "side": "client",
+    "summary": "Windows takes forever to open apps, freezes for seconds at a time, and Task Manager shows Disk at 100%. Usually caused by Windows Update/Search indexing on a mechanical hard drive, a stuck background service, or a failing drive.",
+    "cause": "Modern Windows 10 and 11 perform heavy background reads and writes. On an older spinning hard drive (HDD)—or on an SSD that is nearly full or starting to fail—background tasks like Windows Update, SysMain, Search indexing, or antivirus scans can saturate 100% of the drive's capacity.",
+    "steps": [
+      "Open Task Manager (Ctrl + Shift + Esc) > Performance tab > click Disk 0 (C:). Check the Type: if it says 'HDD' (mechanical hard drive), the drive itself is the main bottleneck for modern Windows.",
+      "In Task Manager > Processes tab, click the 'Disk' column header to see which process is at the top. If 'Windows Modules Installer Worker' or 'Antimalware Service Executable' is running right after startup, give it 15–30 minutes to finish pending updates or a scan.",
+      "Free up space on your C: drive—keep at least 15–20% free space (SSDs slow down dramatically when nearly full).",
+      "Check drive health: run 'chkdsk C: /f' in Terminal (Admin) and check SMART drive health with a free tool like CrystalDiskInfo. If it shows Caution or Bad, back up your files immediately—the drive is failing.",
+      "Disable unnecessary startup apps (Task Manager > Startup apps) and check Settings > Windows Update to finish any stalled updates.",
+      "If you are still on a spinning HDD and 'SysMain' constantly pegs disk usage at 100%, test stopping it temporarily (Win+R > services.msc > SysMain > Stop). Upgrading the boot drive to an SSD permanently solves HDD bottlenecks."
+    ],
+    "ifStillBroken": "Check Resource Monitor (search 'Resource Monitor' > Disk tab) to see the exact file being hammered, or send a screenshot/summary to Boone Development for a personal review.",
+    "related": ["windows-update-fails-or-stuck", "bsod-critical-process-died"],
+    "links": [
+      {"text": "Microsoft Support: Tips to improve PC performance in Windows", "url": "https://support.microsoft.com/en-us/windows/tips-to-improve-pc-performance-in-windows-b3b3ef5b-5953-fb6a-2528-4bbed82fba96", "note": "Official Microsoft Windows performance checklist."}
+    ],
+    "affiliate": null,
+    "basis": "standard"
+  },
+  {
+    "slug": "windows-black-screen-cursor-after-login",
+    "title": "Windows boots to a black screen with a mouse cursor after signing in",
+    "games": ["Windows & Updates", "Drivers & GPU"],
+    "errorCodes": [],
+    "patterns": ["black screen with cursor", "black screen with mouse cursor", "black screen after login", "black screen after sign in", "explorer.exe black screen"],
+    "side": "client",
+    "summary": "You sign into Windows, can move your mouse pointer, and see nothing else—no desktop icons, no taskbar. Usually Windows Explorer didn't start, or a graphics driver or recent update stalled.",
+    "cause": "When the cursor still moves on a black screen, Windows itself is running, but either the display driver stalled during handoff or explorer.exe (which draws the desktop and taskbar) crashed or hung on startup.",
+    "steps": [
+      "Wake the graphics driver first: press Win + Ctrl + Shift + B. Wait 5–10 seconds to see if the desktop reappears.",
+      "Restart Windows Explorer manually: press Ctrl + Shift + Esc (or Ctrl + Alt + Del > Task Manager). Click 'Run new task' (or File > Run new task), type 'explorer.exe', and press Enter.",
+      "If Task Manager shows 'Windows Explorer' already running under Processes, right-click it and choose Restart.",
+      "Unplug secondary monitors, TVs, or VR headsets—Windows sometimes puts the desktop on a disconnected second display.",
+      "If the black screen returns on every reboot, boot into Safe Mode (hold Shift while clicking Power > Restart > Troubleshoot > Advanced options > Startup Settings > Restart > press 4), then either uninstall the most recent Windows update or clean-install your graphics driver with DDU.",
+      "Once back on the desktop, open Terminal (Admin) and run 'DISM /Online /Cleanup-Image /RestoreHealth' followed by 'sfc /scannow'."
+    ],
+    "ifStillBroken": "Try System Restore from Windows Recovery (Troubleshoot > Advanced options > System Restore) to roll back before the problem started, or contact Boone Development for a personal review.",
+    "related": ["external-monitor-not-detected", "display-driver-stopped-responding-recovered", "windows-update-fails-or-stuck"],
+    "links": [
+      {"text": "Microsoft Support: Troubleshoot black screen or blank screen errors", "url": "https://support.microsoft.com/en-us/sbs/windows/troubleshoot-black-screen-or-blank-screen-errors-79bcd941-5c32-5da9-9a99-9ed1a53b0d94", "note": "Official Microsoft black screen recovery guide."}
+    ],
+    "affiliate": null,
+    "basis": "standard"
+  }
+]

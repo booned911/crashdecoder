@@ -1,0 +1,78 @@
+[
+  {
+    "slug": "device-manager-code-43",
+    "title": "Device Manager error: \"Windows has stopped this device because it has reported problems (Code 43)\"",
+    "games": ["Drivers & GPU"],
+    "errorCodes": ["Code 43"],
+    "patterns": ["code 43", "windows has stopped this device because it has reported problems", "reported problems (code 43)"],
+    "side": "client",
+    "summary": "A graphics card, USB device, or Bluetooth/Wi-Fi adapter reported a hardware or driver failure, so Windows shut it down. A clean driver reinstall and power drain fix software causes; if it returns immediately, the hardware may be failing.",
+    "cause": "Code 43 is a generic alert sent by a device driver when the hardware stops responding properly. It commonly appears on GPUs, USB ports, and onboard wireless chips after a bad driver update, power glitch, or physical hardware fault.",
+    "steps": [
+      "Do a full power drain first: shut down the PC completely, unplug the power cord (and any external USB hubs/docks), hold the power button for 15 seconds, plug back in, and start up.",
+      "Open Device Manager (right-click Start > Device Manager), find the device with the yellow warning triangle, right-click it > Uninstall device (check 'Attempt to remove the driver' if shown), then restart so Windows reinstalls it fresh.",
+      "If Code 43 is on your graphics card (NVIDIA, AMD, or Intel): download the latest official driver, run DDU in Safe Mode to completely wipe the old driver, then install the fresh driver.",
+      "If Code 43 is on a USB device: test the device in a different USB port (preferably directly on the back of the PC) and on another computer to rule out a faulty cable or broken device.",
+      "Check physical seating (desktops): with the PC unplugged, verify the graphics card is firmly seated in the PCIe slot and its power cables are fully clicked in.",
+      "Update your motherboard chipset drivers and BIOS from the PC or motherboard manufacturer's website."
+    ],
+    "ifStillBroken": "If a graphics card still shows Code 43 immediately after a clean DDU driver install and reseating (or in another PC), the GPU hardware itself is likely failing. Send the details to Boone Development if you want a second opinion.",
+    "related": ["usb-device-not-recognized", "display-driver-stopped-responding-recovered", "bluetooth-missing-or-wont-connect-windows"],
+    "links": [
+      {"text": "Microsoft Support: Fix graphics device problems with error code 43", "url": "https://support.microsoft.com/en-us/windows/fix-graphics-device-problems-with-error-code-43-6f6ae1ec-0bbe-a848-142e-0c6190502842", "note": "Official Microsoft Code 43 guide."},
+      {"text": "Display Driver Uninstaller (DDU)", "url": "https://www.guru3d.com/download/display-driver-uninstaller-download/", "note": "Free tool for clean graphics driver removal in Safe Mode."}
+    ],
+    "affiliate": null,
+    "basis": "standard"
+  },
+  {
+    "slug": "usb-device-not-recognized",
+    "title": "Windows error: \"USB device not recognized\" or \"The last USB device you connected malfunctioned\"",
+    "games": ["Drivers & GPU"],
+    "errorCodes": ["Code 43", "Unknown USB Device (Device Descriptor Request Failed)"],
+    "patterns": ["usb device not recognized", "last usb device you connected to this computer malfunctioned", "device descriptor request failed", "unknown usb device"],
+    "side": "client",
+    "summary": "Windows detected something plugged into a USB port, but couldn't talk to it. Usually caused by a bad cable, an underpowered USB hub, a stuck USB controller, or Windows power-saving settings.",
+    "cause": "When you plug in a USB device, Windows asks for its 'device descriptor' to identify what it is. If the cable is damaged, the port isn't supplying enough power, or the USB controller is stuck in a bad power state, Windows gives up and shows this error.",
+    "steps": [
+      "Unplug the device and plug it directly into a different USB port on the computer itself (skip front-panel ports, extension cables, and unpowered USB hubs). Try a different USB cable if the cable is removable.",
+      "Power-cycle the PC's USB controllers: shut down completely, unplug the power cable for 60 seconds (hold the power button for 15 seconds while unplugged), then plug back in and turn on.",
+      "Reset the stuck USB entry in Device Manager: right-click Start > Device Manager > expand Universal Serial Bus controllers > right-click 'Unknown USB Device' (or any item with a yellow triangle) > Uninstall device, then restart.",
+      "Turn off USB Selective Suspend: open Control Panel > Power Options > Change plan settings > Change advanced power settings > USB settings > USB selective suspend setting > set to Disabled.",
+      "Install the latest motherboard chipset drivers from your PC or motherboard manufacturer's website.",
+      "Test the USB device on a different computer. If it shows the same error there, the device or cable itself has failed."
+    ],
+    "ifStillBroken": "If multiple known-good devices fail on every USB port, reinstall your chipset drivers or check BIOS USB settings—or send the details to Boone Development for a personal review.",
+    "related": ["device-manager-code-43", "bluetooth-missing-or-wont-connect-windows"],
+    "links": [
+      {"text": "Microsoft Support: Fix USB-C and USB problems in Windows", "url": "https://support.microsoft.com/en-us/windows/fix-usb-c-problems-in-windows-f4e0e529-74f5-cdae-3194-43743f30eed2", "note": "Official Microsoft USB troubleshooting steps."}
+    ],
+    "affiliate": null,
+    "basis": "standard"
+  },
+  {
+    "slug": "external-monitor-not-detected",
+    "title": "Second monitor not detected or showing \"No Signal\" in Windows",
+    "games": ["Drivers & GPU"],
+    "errorCodes": [],
+    "patterns": ["monitor not detected", "second monitor not detected", "external monitor not detected", "display not detected", "no signal monitor"],
+    "side": "client",
+    "summary": "Your extra monitor stays black, shows 'No Signal', or doesn't appear in Windows Display Settings. Most often a wrong input source, wrong video port on the back of the PC, cable issue, or a graphics driver hiccup.",
+    "cause": "Windows relies on a clean handshake (EDID) between the monitor, cable, and GPU. A monitor set to the wrong input, a cable plugged into the motherboard instead of the graphics card, a bad HDMI/DisplayPort adapter, or a stalled graphics driver prevents detection.",
+    "steps": [
+      "Check the physical ports first: on a desktop with a dedicated graphics card, plug ALL monitors into the graphics card's ports (usually lower horizontally), NOT the motherboard ports near the USB jacks.",
+      "Check the monitor's own buttons to make sure it's set to the exact input you plugged into (HDMI 1, HDMI 2, DisplayPort, or USB-C).",
+      "Press Win + P on your keyboard and choose 'Extend' (or 'Duplicate') to make sure Windows isn't stuck on 'PC screen only'.",
+      "Restart the graphics driver on the spot: press Win + Ctrl + Shift + B. Your screen will briefly flicker and beep—check if the second monitor wakes up.",
+      "Go to Settings > System > Display > Multiple displays and click 'Detect'. If using a USB-C dock or HDMI adapter, try connecting the monitor directly with a different cable.",
+      "Update or clean-install your graphics driver (NVIDIA, AMD, or Intel), and unplug the monitor from wall power for 60 seconds to reset its internal controller."
+    ],
+    "ifStillBroken": "Try plugging the monitor into a different device (like a laptop or TV box) to confirm the monitor and cable work. If they do, send your PC and GPU model to Boone Development for a personal review.",
+    "related": ["display-driver-stopped-responding-recovered", "device-manager-code-43", "windows-black-screen-cursor-after-login"],
+    "links": [
+      {"text": "Microsoft Support: Troubleshoot external monitor connections in Windows", "url": "https://support.microsoft.com/en-us/windows/troubleshoot-external-monitor-connections-in-windows-5b46f4a4-9634-06bb-7622-f960facdfd49", "note": "Official Microsoft multi-monitor troubleshooting guide."}
+    ],
+    "affiliate": null,
+    "basis": "standard"
+  }
+]
