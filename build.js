@@ -53,14 +53,15 @@ ${noindex ? `<meta name="robots" content="noindex">` : `<link rel="canonical" hr
 <meta property="og:url" content="${esc(canonical)}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
-<meta property="og:image" content="${esc(cfg.url)}/og-image.png">
+<meta property="og:image" content="${esc(cfg.url)}/og-image.png?v=${VER}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#070a11">
-<link rel="icon" href="${up}favicon.ico" sizes="any">
-<link rel="icon" href="${up}icon-192.png" type="image/png" sizes="192x192">
-<link rel="apple-touch-icon" href="${up}apple-touch-icon.png">
+<link rel="icon" href="${up}icon.svg?v=${VER}" type="image/svg+xml">
+<link rel="icon" href="${up}favicon.ico?v=${VER}" sizes="any">
+<link rel="icon" href="${up}icon-192.png?v=${VER}" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="${up}apple-touch-icon.png?v=${VER}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
